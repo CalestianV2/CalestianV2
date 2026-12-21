@@ -3,162 +3,189 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>CALESTIAN | Robux Calculator</title>
+<title>CALESTIAN ROBUX</title>
 <style>
-:root{--bg:#080808;--panel:#141414;--panel2:#1d1d1d;--line:#303030;--white:#f5f5f5;--muted:#a5a5a5}
+:root{--bg:#090909;--panel:#151515;--line:#303030;--white:#f5f5f5;--muted:#a7a7a7}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#242424 0%,#080808 48%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
-.wrap{width:min(100% - 28px,520px);margin:0 auto;padding:34px 0 28px}
-header{text-align:center;margin-bottom:26px}
-.brand{font-size:34px;letter-spacing:5px;font-weight:900;margin:0}
-.sub{font-size:10px;letter-spacing:4px;color:var(--muted);margin-top:8px}
-.tag{display:inline-block;border:1px solid #555;border-radius:30px;padding:6px 12px;font-size:10px;letter-spacing:1.5px;margin-top:14px;color:#ddd}
-.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0008}
-h2{font-size:15px;margin:0 0 16px;letter-spacing:1px}
-label{display:block;color:#c7c7c7;font-size:12px;margin:13px 0 7px}
-input{width:100%;padding:14px 13px;border-radius:10px;border:1px solid #3b3b3b;background:#090909;color:white;font-size:15px;outline:none}
-input:focus{border-color:#aaa}
-.rate{background:#242424;border:1px solid #3c3c3c;border-radius:10px;padding:13px;font-weight:700;letter-spacing:1px}
-.total{background:#f1f1f1;color:#080808;border-radius:14px;padding:18px;margin-top:17px}
-.total small{display:block;font-size:10px;letter-spacing:2px;color:#555}
-.total strong{display:block;font-size:27px;margin-top:7px}
-button{width:100%;border:0;border-radius:10px;padding:14px 16px;font-size:13px;font-weight:800;letter-spacing:1px;cursor:pointer}
-.primary{background:#f5f5f5;color:#080808;margin-top:17px}
-.secondary{background:#262626;color:#fff;border:1px solid #444;margin-top:10px}
-.textbtn{background:transparent;color:#aaa;text-decoration:underline;padding:12px;font-size:11px}
-.note{color:#999;font-size:11px;line-height:1.6;text-align:center;margin:18px 8px}
+body{margin:0;background:linear-gradient(145deg,#050505,#171717);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding:24px 14px}
+main{max-width:520px;margin:auto}
+header{text-align:center;padding:22px 10px 18px}
+.logo{font-size:12px;letter-spacing:5px;color:#aaa}
+h1{font-size:30px;letter-spacing:3px;margin:10px 0 6px}
+.sub{font-size:13px;color:var(--muted)}
+.ratebox{background:#f2f2f2;color:#111;border-radius:15px;padding:16px;text-align:center;margin:12px 0 18px}
+.ratebox small{display:block;font-size:11px;letter-spacing:2px;color:#555}
+.ratebox strong{font-size:28px;display:block;margin-top:5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+h2{font-size:16px;margin:0 0 14px}
+label{display:block;font-size:12px;color:#c7c7c7;margin:12px 0 6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #3b3b3b;background:#090909;color:#fff;font-size:15px;outline:none}
+input:focus{border-color:#ddd}
+.result{margin-top:13px;background:#090909;border:1px solid #333;border-radius:10px;padding:14px}
+.result span{display:block;color:#aaa;font-size:11px;margin-bottom:5px}
+.result strong{font-size:21px}
+button,.wa{display:block;width:100%;border:0;border-radius:10px;padding:13px 14px;font-weight:bold;font-size:14px;cursor:pointer;text-align:center;text-decoration:none}
+button{background:#f2f2f2;color:#111;margin-top:12px}
+button.secondary{background:#292929;color:#fff;border:1px solid #444}
+.wa{background:#f2f2f2;color:#111;margin-top:14px}
+.note{color:#999;font-size:11px;line-height:1.5;margin-top:10px}
 .hidden{display:none!important}
-.adminhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.adminhead h2{margin:0}
-.status{font-size:10px;color:#aaa}
-.error{color:#ff8e8e;font-size:12px;margin-top:9px}
-footer{text-align:center;color:#666;font-size:10px;letter-spacing:2px;margin-top:24px}
+footer{text-align:center;color:#777;font-size:11px;padding:18px}
+.status{font-size:12px;color:#aaa;margin-top:8px;min-height:16px}
 </style>
 </head>
 <body>
-<main class="wrap">
+<main>
 <header>
-  <h1 class="brand">CALESTIAN</h1>
-  <div class="sub">ROBUX CALCULATOR</div>
-  <div class="tag">OFFICIAL STORE</div>
+  <div class="logo">WELCOME TO</div>
+  <h1>CALESTIAN ROBUX</h1>
+  <div class="sub">Simple • Fast • Trusted</div>
 </header>
 
+<section class="ratebox">
+  <small>RATE SAAT INI</small>
+  <strong id="rateLabel">R140</strong>
+  <div class="sub" style="color:#555;margin-top:4px">Rate diperbarui otomatis</div>
+</section>
+
 <section class="card">
-  <h2>HITUNG ROBUX</h2>
-  <label for="amount">Jumlah Robux</label>
-  <input id="amount" type="number" min="1" step="1" placeholder="Contoh: 100" inputmode="numeric">
-  <label>Rate saat ini</label>
-  <div class="rate" id="rateView">R140</div>
-  <div class="total">
-    <small>TOTAL PEMBAYARAN</small>
-    <strong id="total">Rp0</strong>
-  </div>
+  <h2>Kalkulator Robux</h2>
+  <label for="robux">Jumlah Robux</label>
+  <input id="robux" type="number" min="1" placeholder="Contoh: 100" inputmode="numeric">
+  <div class="result"><span>Total harga</span><strong id="priceResult">Rp0</strong></div>
+</section>
+
+<section class="card">
+  <h2>Kalkulator Budget</h2>
+  <label for="budget">Budget kamu (Rupiah)</label>
+  <input id="budget" type="number" min="1" placeholder="Contoh: 10000" inputmode="numeric">
+  <div class="result"><span>Robux yang didapat</span><strong id="budgetResult">0 Robux</strong></div>
+</section>
+
+<section class="card">
+  <h2>Form Pemesanan</h2>
   <label for="username">Username Roblox</label>
-  <input id="username" type="text" placeholder="Masukkan username Roblox">
+  <input id="username" type="text" placeholder="Masukkan username">
   <label for="display">Display Name</label>
   <input id="display" type="text" placeholder="Masukkan display name">
-  <button class="primary" id="order">ORDER VIA WHATSAPP</button>
-</section>
-
-
-<section class="card">
-  <h2>KALKULATOR BUDGET</h2>
-  <label for="budget">Budget kamu (Rupiah)</label>
-  <input id="budget" type="number" min="0" step="1" placeholder="Contoh: 35000" inputmode="numeric">
-  <div class="total">
-    <small>ESTIMASI RO BUX YANG DIDAPAT</small>
-    <strong id="budgetResult">0 Robux</strong>
-  </div>
-  <p class="note" id="budgetNote">Masukkan budget untuk melihat estimasi Robux berdasarkan rate saat ini.</p>
+  <label for="orderRobux">Jumlah Robux</label>
+  <input id="orderRobux" type="number" min="1" placeholder="Masukkan jumlah Robux" inputmode="numeric">
+  <div class="result"><span>Perkiraan total</span><strong id="orderPrice">Rp0</strong></div>
+  <a class="wa" id="orderButton" href="https://wa.me/6285800665604" target="_blank" rel="noopener">ORDER VIA WHATSAPP</a>
 </section>
 
 <section class="card">
-  <div class="adminhead">
-    <h2>ADMIN PANEL</h2>
-    <span class="status" id="adminStatus">Terkunci</span>
+  <h2>Admin Rate</h2>
+  <button class="secondary" id="showLogin">Masuk Admin</button>
+  <div id="loginArea" class="hidden">
+    <label for="adminEmail">Email admin Firebase</label>
+    <input id="adminEmail" type="email" placeholder="Email admin" autocomplete="username">
+    <label for="adminPassword">Password admin Firebase</label>
+    <input id="adminPassword" type="password" placeholder="Password admin" autocomplete="current-password">
+    <button id="loginButton">Login</button>
+    <div id="loginStatus" class="status"></div>
   </div>
-  <div id="loginArea">
-    <label for="password">Password Admin</label>
-    <input id="password" type="password" placeholder="Masukkan password admin">
-    <button class="secondary" id="login">LOGIN ADMIN</button>
-    <div class="error hidden" id="loginError">Password salah. Coba lagi.</div>
+  <div id="adminArea" class="hidden">
+    <label for="newRate">Rate baru (Rupiah per Robux)</label>
+    <input id="newRate" type="number" min="1" placeholder="Contoh: 140">
+    <button id="saveRate">Simpan Rate</button>
+    <button class="secondary" id="logoutButton">Keluar Admin</button>
+    <div id="adminStatus" class="status"></div>
   </div>
-  <div id="settingsArea" class="hidden">
-    <label for="newRate">Atur rate (angka saja)</label>
-    <input id="newRate" type="number" min="1" step="1" inputmode="numeric">
-    <button class="primary" id="saveRate">SIMPAN RATE</button>
-    <button class="secondary" id="logout">KELUAR ADMIN</button>
-    <p class="note">Rate tersimpan di browser/perangkat ini.</p>
-  </div>
+  <div class="note">Hanya akun admin Firebase yang terdaftar dan memiliki izin database yang dapat mengubah rate.</div>
 </section>
-
-<p class="note">Pastikan username dan jumlah Robux sudah benar sebelum mengirim pesanan.</p>
-<footer>CALESTIAN ROBUX · SIMPLE & TRUSTED</footer>
+<footer>© CALESTIAN ROBUX</footer>
 </main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const ADMIN_PASSWORD = "Calestian@2026";
-const WHATSAPP_NUMBER = "6285800665604";
-const amountEl = document.getElementById("amount");
-const totalEl = document.getElementById("total");
-const rateView = document.getElementById("rateView");
-const rupiah = n => "Rp" + Math.round(n).toLocaleString("id-ID");
-let rate = Number(localStorage.getItem("calestian_rate") || 140);
+const firebaseConfig = {
+  apiKey: "AIzaSyANygfiHyQ-B1-0B60PYoD5C1RJFJScnYg",
+  authDomain: "calestianv2.firebaseapp.com",
+  databaseURL: "https://calestianv2-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "calestianv2",
+  storageBucket: "calestianv2.firebasestorage.app",
+  messagingSenderId: "43877672687",
+  appId: "1:43877672687:web:f52e1a02d9579b99615d1a"
+};
+const ADMIN_UID = "Jg1axjnBxxTlDqF2aE4QOX05vtr1";
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+let currentRate = 140;
+const rupiah = n => "Rp" + Math.max(0, Math.floor(n || 0)).toLocaleString("id-ID");
 
-function update(){
-  rateView.textContent = "R" + rate;
-  const amount = Math.floor(Number(amountEl.value) || 0);
-  totalEl.textContent = rupiah(Math.max(0, amount * rate));
-  updateBudget();
+function updateCalculations(){
+  const amount = Number(document.getElementById("robux").value) || 0;
+  const budget = Number(document.getElementById("budget").value) || 0;
+  const orderAmount = Number(document.getElementById("orderRobux").value) || 0;
+  document.getElementById("priceResult").textContent = rupiah(amount * currentRate);
+  document.getElementById("budgetResult").textContent = Math.floor(budget / currentRate).toLocaleString("id-ID") + " Robux";
+  document.getElementById("orderPrice").textContent = rupiah(orderAmount * currentRate);
+  updateOrderLink();
 }
-function updateBudget(){
-  const budget = Math.max(0, Math.floor(Number(document.getElementById("budget").value) || 0));
-  const robux = rate > 0 ? Math.floor(budget / rate) : 0;
-  document.getElementById("budgetResult").textContent = robux.toLocaleString("id-ID") + " Robux";
-  document.getElementById("budgetNote").textContent = budget > 0
-    ? "Dengan rate R" + rate + ", estimasi budget ini mendapatkan " + robux.toLocaleString("id-ID") + " Robux."
-    : "Masukkan budget untuk melihat estimasi Robux berdasarkan rate saat ini.";
-}
-document.getElementById("budget").addEventListener("input", updateBudget);
-amountEl.addEventListener("input", update);
-update();
-
-document.getElementById("login").addEventListener("click",()=>{
-  const pass = document.getElementById("password").value;
-  if(pass === ADMIN_PASSWORD){
-    document.getElementById("loginArea").classList.add("hidden");
-    document.getElementById("settingsArea").classList.remove("hidden");
-    document.getElementById("adminStatus").textContent = "Admin aktif";
-    document.getElementById("newRate").value = rate;
-    document.getElementById("loginError").classList.add("hidden");
-  }else{
-    document.getElementById("loginError").classList.remove("hidden");
-  }
-});
-document.getElementById("saveRate").addEventListener("click",()=>{
-  const next = Math.floor(Number(document.getElementById("newRate").value));
-  if(!Number.isFinite(next) || next < 1){ alert("Masukkan rate yang valid."); return; }
-  rate = next;
-  localStorage.setItem("calestian_rate", String(rate));
-  update();
-  alert("Rate berhasil disimpan di perangkat ini.");
-});
-document.getElementById("logout").addEventListener("click",()=>{
-  document.getElementById("settingsArea").classList.add("hidden");
-  document.getElementById("loginArea").classList.remove("hidden");
-  document.getElementById("password").value = "";
-  document.getElementById("adminStatus").textContent = "Terkunci";
-});
-document.getElementById("order").addEventListener("click",()=>{
-  const amount = Math.floor(Number(amountEl.value) || 0);
+function updateOrderLink(){
   const username = document.getElementById("username").value.trim();
   const display = document.getElementById("display").value.trim();
-  if(amount < 1){ alert("Masukkan jumlah Robux terlebih dahulu."); return; }
-  if(!username || !display){ alert("Lengkapi username dan display name Roblox."); return; }
-  const total = rupiah(amount * rate);
-  const message = `HALO CALESTIAN, SAYA MAU ORDER ROBUX\n\nUsername: ${username}\nDisplay Name: ${display}\nJumlah: ${amount} Robux\nRate: R${rate}\nTotal: ${total}\n\nMohon info proses selanjutnya.`;
-  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank");
+  const amount = Number(document.getElementById("orderRobux").value) || 0;
+  const message = `Halo Calestian, saya ingin order Robux.%0AUsername: ${encodeURIComponent(username)}%0ADisplay Name: ${encodeURIComponent(display)}%0ARobux: ${amount}%0ARate: R${currentRate}%0ATotal: ${encodeURIComponent(rupiah(amount * currentRate))}`;
+  document.getElementById("orderButton").href = "https://wa.me/6285800665604?text=" + message;
+}
+["robux","budget","orderRobux","username","display"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",updateCalculations);
 });
+db.ref("rate").on("value", snapshot=>{
+  const value = Number(snapshot.val());
+  if(Number.isFinite(value) && value > 0) currentRate = value;
+  document.getElementById("rateLabel").textContent = "R" + currentRate.toLocaleString("id-ID");
+  updateCalculations();
+}, error=>{
+  document.getElementById("rateLabel").textContent = "R" + currentRate;
+  console.error("Gagal membaca rate:", error);
+});
+document.getElementById("showLogin").addEventListener("click",()=>{
+  document.getElementById("loginArea").classList.toggle("hidden");
+});
+document.getElementById("loginButton").addEventListener("click",async()=>{
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const status = document.getElementById("loginStatus");
+  status.textContent = "Sedang masuk...";
+  try{
+    const credential = await auth.signInWithEmailAndPassword(email,password);
+    if(credential.user.uid !== ADMIN_UID){
+      await auth.signOut();
+      status.textContent = "Akun ini bukan admin yang diizinkan.";
+      return;
+    }
+    status.textContent = "Login berhasil.";
+  }catch(error){
+    status.textContent = "Login gagal: " + error.message;
+  }
+});
+auth.onAuthStateChanged(user=>{
+  const isAdmin = !!user && user.uid === ADMIN_UID;
+  document.getElementById("adminArea").classList.toggle("hidden",!isAdmin);
+  document.getElementById("loginArea").classList.toggle("hidden",isAdmin);
+  document.getElementById("showLogin").classList.toggle("hidden",isAdmin);
+  if(isAdmin) document.getElementById("newRate").value = currentRate;
+});
+document.getElementById("saveRate").addEventListener("click",async()=>{
+  const value = Number(document.getElementById("newRate").value);
+  const status = document.getElementById("adminStatus");
+  if(!Number.isFinite(value) || value <= 0){status.textContent="Masukkan rate yang valid.";return;}
+  status.textContent="Menyimpan...";
+  try{
+    await db.ref("rate").set(value);
+    status.textContent="Rate berhasil diperbarui untuk semua pengunjung.";
+  }catch(error){
+    status.textContent="Gagal menyimpan: "+error.message;
+  }
+});
+document.getElementById("logoutButton").addEventListener("click",()=>auth.signOut());
+updateCalculations();
 </script>
 </body>
 </html>
