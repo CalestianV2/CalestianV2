@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>CALESTIAN | Robux Calculator</title>
+<style>
+:root{--bg:#080808;--panel:#141414;--panel2:#1d1d1d;--line:#303030;--white:#f5f5f5;--muted:#a5a5a5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#242424 0%,#080808 48%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+.wrap{width:min(100% - 28px,520px);margin:0 auto;padding:34px 0 28px}
+header{text-align:center;margin-bottom:26px}
+.brand{font-size:34px;letter-spacing:5px;font-weight:900;margin:0}
+.sub{font-size:10px;letter-spacing:4px;color:var(--muted);margin-top:8px}
+.tag{display:inline-block;border:1px solid #555;border-radius:30px;padding:6px 12px;font-size:10px;letter-spacing:1.5px;margin-top:14px;color:#ddd}
+.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0008}
+h2{font-size:15px;margin:0 0 16px;letter-spacing:1px}
+label{display:block;color:#c7c7c7;font-size:12px;margin:13px 0 7px}
+input{width:100%;padding:14px 13px;border-radius:10px;border:1px solid #3b3b3b;background:#090909;color:white;font-size:15px;outline:none}
+input:focus{border-color:#aaa}
+.rate{background:#242424;border:1px solid #3c3c3c;border-radius:10px;padding:13px;font-weight:700;letter-spacing:1px}
+.total{background:#f1f1f1;color:#080808;border-radius:14px;padding:18px;margin-top:17px}
+.total small{display:block;font-size:10px;letter-spacing:2px;color:#555}
+.total strong{display:block;font-size:27px;margin-top:7px}
+button{width:100%;border:0;border-radius:10px;padding:14px 16px;font-size:13px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.primary{background:#f5f5f5;color:#080808;margin-top:17px}
+.secondary{background:#262626;color:#fff;border:1px solid #444;margin-top:10px}
+.textbtn{background:transparent;color:#aaa;text-decoration:underline;padding:12px;font-size:11px}
+.note{color:#999;font-size:11px;line-height:1.6;text-align:center;margin:18px 8px}
+.hidden{display:none!important}
+.adminhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.adminhead h2{margin:0}
+.status{font-size:10px;color:#aaa}
+.error{color:#ff8e8e;font-size:12px;margin-top:9px}
+footer{text-align:center;color:#666;font-size:10px;letter-spacing:2px;margin-top:24px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <h1 class="brand">CALESTIAN</h1>
+  <div class="sub">ROBUX CALCULATOR</div>
+  <div class="tag">OFFICIAL STORE</div>
+</header>
+
+<section class="card">
+  <h2>HITUNG ROBUX</h2>
+  <label for="amount">Jumlah Robux</label>
+  <input id="amount" type="number" min="1" step="1" placeholder="Contoh: 100" inputmode="numeric">
+  <label>Rate saat ini</label>
+  <div class="rate" id="rateView">R140</div>
+  <div class="total">
+    <small>TOTAL PEMBAYARAN</small>
+    <strong id="total">Rp0</strong>
+  </div>
+  <label for="username">Username Roblox</label>
+  <input id="username" type="text" placeholder="Masukkan username Roblox">
+  <label for="display">Display Name</label>
+  <input id="display" type="text" placeholder="Masukkan display name">
+  <button class="primary" id="order">ORDER VIA WHATSAPP</button>
+</section>
+
+
+<section class="card">
+  <h2>KALKULATOR BUDGET</h2>
+  <label for="budget">Budget kamu (Rupiah)</label>
+  <input id="budget" type="number" min="0" step="1" placeholder="Contoh: 35000" inputmode="numeric">
+  <div class="total">
+    <small>ESTIMASI RO BUX YANG DIDAPAT</small>
+    <strong id="budgetResult">0 Robux</strong>
+  </div>
+  <p class="note" id="budgetNote">Masukkan budget untuk melihat estimasi Robux berdasarkan rate saat ini.</p>
+</section>
+
+<section class="card">
+  <div class="adminhead">
+    <h2>ADMIN PANEL</h2>
+    <span class="status" id="adminStatus">Terkunci</span>
+  </div>
+  <div id="loginArea">
+    <label for="password">Password Admin</label>
+    <input id="password" type="password" placeholder="Masukkan password admin">
+    <button class="secondary" id="login">LOGIN ADMIN</button>
+    <div class="error hidden" id="loginError">Password salah. Coba lagi.</div>
+  </div>
+  <div id="settingsArea" class="hidden">
+    <label for="newRate">Atur rate (angka saja)</label>
+    <input id="newRate" type="number" min="1" step="1" inputmode="numeric">
+    <button class="primary" id="saveRate">SIMPAN RATE</button>
+    <button class="secondary" id="logout">KELUAR ADMIN</button>
+    <p class="note">Rate tersimpan di browser/perangkat ini.</p>
+  </div>
+</section>
+
+<p class="note">Pastikan username dan jumlah Robux sudah benar sebelum mengirim pesanan.</p>
+<footer>CALESTIAN ROBUX · SIMPLE & TRUSTED</footer>
+</main>
+<script>
+const ADMIN_PASSWORD = "Calestian@2026";
+const WHATSAPP_NUMBER = "6285800665604";
+const amountEl = document.getElementById("amount");
+const totalEl = document.getElementById("total");
+const rateView = document.getElementById("rateView");
+const rupiah = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+let rate = Number(localStorage.getItem("calestian_rate") || 140);
+
+function update(){
+  rateView.textContent = "R" + rate;
+  const amount = Math.floor(Number(amountEl.value) || 0);
+  totalEl.textContent = rupiah(Math.max(0, amount * rate));
+  updateBudget();
+}
+function updateBudget(){
+  const budget = Math.max(0, Math.floor(Number(document.getElementById("budget").value) || 0));
+  const robux = rate > 0 ? Math.floor(budget / rate) : 0;
+  document.getElementById("budgetResult").textContent = robux.toLocaleString("id-ID") + " Robux";
+  document.getElementById("budgetNote").textContent = budget > 0
+    ? "Dengan rate R" + rate + ", estimasi budget ini mendapatkan " + robux.toLocaleString("id-ID") + " Robux."
+    : "Masukkan budget untuk melihat estimasi Robux berdasarkan rate saat ini.";
+}
+document.getElementById("budget").addEventListener("input", updateBudget);
+amountEl.addEventListener("input", update);
+update();
+
+document.getElementById("login").addEventListener("click",()=>{
+  const pass = document.getElementById("password").value;
+  if(pass === ADMIN_PASSWORD){
+    document.getElementById("loginArea").classList.add("hidden");
+    document.getElementById("settingsArea").classList.remove("hidden");
+    document.getElementById("adminStatus").textContent = "Admin aktif";
+    document.getElementById("newRate").value = rate;
+    document.getElementById("loginError").classList.add("hidden");
+  }else{
+    document.getElementById("loginError").classList.remove("hidden");
+  }
+});
+document.getElementById("saveRate").addEventListener("click",()=>{
+  const next = Math.floor(Number(document.getElementById("newRate").value));
+  if(!Number.isFinite(next) || next < 1){ alert("Masukkan rate yang valid."); return; }
+  rate = next;
+  localStorage.setItem("calestian_rate", String(rate));
+  update();
+  alert("Rate berhasil disimpan di perangkat ini.");
+});
+document.getElementById("logout").addEventListener("click",()=>{
+  document.getElementById("settingsArea").classList.add("hidden");
+  document.getElementById("loginArea").classList.remove("hidden");
+  document.getElementById("password").value = "";
+  document.getElementById("adminStatus").textContent = "Terkunci";
+});
+document.getElementById("order").addEventListener("click",()=>{
+  const amount = Math.floor(Number(amountEl.value) || 0);
+  const username = document.getElementById("username").value.trim();
+  const display = document.getElementById("display").value.trim();
+  if(amount < 1){ alert("Masukkan jumlah Robux terlebih dahulu."); return; }
+  if(!username || !display){ alert("Lengkapi username dan display name Roblox."); return; }
+  const total = rupiah(amount * rate);
+  const message = `HALO CALESTIAN, SAYA MAU ORDER ROBUX\n\nUsername: ${username}\nDisplay Name: ${display}\nJumlah: ${amount} Robux\nRate: R${rate}\nTotal: ${total}\n\nMohon info proses selanjutnya.`;
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank");
+});
+</script>
+</body>
+</html>
