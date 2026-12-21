@@ -182,20 +182,14 @@ function updateOrderLink(){
   const display = document.getElementById("display").value.trim();
   const amount = Number(document.getElementById("orderRobux").value) || 0;
 
-  // Blok kode WhatsApp membantu admin menyalin username dan display name.
   const message = [
-    "Halo Calestian, saya ingin order Robux.",
-    "",
-    "*Username Roblox:*",
-    "```" + username + "```",
-    "",
-    "*Display Name:*",
-    "```" + display + "```",
-    "",
-    "*Jumlah Robux:* " + amount + " Robux",
-    "*Rate:* R" + currentRate.toLocaleString("id-ID"),
-    "*Total:* " + rupiah(amount * currentRate)
-  ].join("\\n");
+    "Halo Calestian,mau order robux",
+    "Rate : R" + currentRate.toLocaleString("id-ID"),
+    "Username : " + username,
+    "Display Name : " + display,
+    "Robux : " + amount,
+    "Total : " + rupiah(amount * currentRate)
+  ].join("\n");
 
   document.getElementById("orderButton").href =
     "https://wa.me/6285800665604?text=" + encodeURIComponent(message);
