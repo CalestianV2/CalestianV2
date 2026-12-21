@@ -65,11 +65,11 @@ footer{text-align:center;color:#777;font-size:11px;padding:18px}
 <section class="card">
   <h2>Form Pemesanan</h2>
   <label for="username">Username Roblox</label>
-  <input id="username" type="text" placeholder="Masukkan username">
+  <input id="username" type="text" placeholder="Masukkan username" required maxlength="40" autocomplete="off">
   <label for="display">Display Name</label>
-  <input id="display" type="text" placeholder="Masukkan display name">
+  <input id="display" type="text" placeholder="Masukkan display name" required maxlength="40" autocomplete="off">
   <label for="orderRobux">Jumlah Robux</label>
-  <input id="orderRobux" type="number" min="1" placeholder="Masukkan jumlah Robux" inputmode="numeric">
+  <input id="orderRobux" type="number" min="1" step="1" placeholder="Masukkan jumlah Robux" inputmode="numeric" required>
   <div class="result"><span>Perkiraan total</span><strong id="orderPrice">Rp0</strong></div>
   <a class="wa" id="orderButton" href="https://wa.me/6285800665604" target="_blank" rel="noopener">ORDER VIA WHATSAPP</a>
 </section>
@@ -135,6 +135,30 @@ function updateOrderLink(){
 }
 ["robux","budget","orderRobux","username","display"].forEach(id=>{
   document.getElementById(id).addEventListener("input",updateCalculations);
+});
+// Cegah tombol WhatsApp membuka chat sebelum semua data pesanan valid.
+document.getElementById("orderButton").addEventListener("click", event=>{
+  const requiredFields = [
+    document.getElementById("username"),
+    document.getElementById("display"),
+    document.getElementById("orderRobux")
+  ];
+  const emptyField = requiredFields.find(field => !field.value.trim());
+  if(emptyField){
+    event.preventDefault();
+    emptyField.setCustomValidity("Kolom ini wajib diisi.");
+    emptyField.reportValidity();
+    emptyField.addEventListener("input", ()=>emptyField.setCustomValidity(""), {once:true});
+    return;
+  }
+  const amount = Number(document.getElementById("orderRobux").value);
+  if(!Number.isInteger(amount) || amount < 1){
+    event.preventDefault();
+    const field = document.getElementById("orderRobux");
+    field.setCustomValidity("Jumlah Robux harus berupa angka bulat minimal 1.");
+    field.reportValidity();
+    field.addEventListener("input", ()=>field.setCustomValidity(""), {once:true});
+  }
 });
 db.ref("rate").on("value", snapshot=>{
   const value = Number(snapshot.val());
