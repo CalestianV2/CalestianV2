@@ -74,15 +74,15 @@ footer{text-align:center;color:#777;font-size:11px;padding:18px}
   <a class="wa" id="orderButton" href="https://wa.me/6285800665604" target="_blank" rel="noopener">ORDER VIA WHATSAPP</a>
 </section>
 
-<section class="card">
+<!-- Bagian admin hanya ditampilkan jika alamat website diakhiri #admin. -->
+<section class="card hidden" id="adminPanel">
   <h2>Admin Rate</h2>
-  <button class="secondary" id="showLogin">Masuk Admin</button>
-  <div id="loginArea" class="hidden">
+  <div id="loginArea">
     <label for="adminEmail">Email admin Firebase</label>
     <input id="adminEmail" type="email" placeholder="Email admin" autocomplete="username">
     <label for="adminPassword">Password admin Firebase</label>
     <input id="adminPassword" type="password" placeholder="Password admin" autocomplete="current-password">
-    <button id="loginButton">Login</button>
+    <button id="loginButton">Login Admin</button>
     <div id="loginStatus" class="status"></div>
   </div>
   <div id="adminArea" class="hidden">
@@ -92,7 +92,7 @@ footer{text-align:center;color:#777;font-size:11px;padding:18px}
     <button class="secondary" id="logoutButton">Keluar Admin</button>
     <div id="adminStatus" class="status"></div>
   </div>
-  <div class="note">Hanya akun admin Firebase yang terdaftar dan memiliki izin database yang dapat mengubah rate.</div>
+  <div class="note">Akses perubahan rate dibatasi oleh Firebase Authentication dan Rules.</div>
 </section>
 <footer>© CALESTIAN ROBUX</footer>
 </main>
@@ -117,6 +117,19 @@ const db = firebase.database();
 let currentRate = 140;
 const rupiah = n => "Rp" + Math.max(0, Math.floor(n || 0)).toLocaleString("id-ID");
 
+function isAdminRoute(){
+  return window.location.hash === "#admin";
+}
+function updateAdminVisibility(user){
+  const routeOpen = isAdminRoute();
+  const isAdmin = !!user && user.uid === ADMIN_UID;
+  document.getElementById("adminPanel").classList.toggle("hidden", !routeOpen);
+  document.getElementById("loginArea").classList.toggle("hidden", !routeOpen || isAdmin);
+  document.getElementById("adminArea").classList.toggle("hidden", !routeOpen || !isAdmin);
+  if(isAdmin) document.getElementById("newRate").value = currentRate;
+}
+window.addEventListener("hashchange", ()=>updateAdminVisibility(auth.currentUser));
+
 function updateCalculations(){
   const amount = Number(document.getElementById("robux").value) || 0;
   const budget = Number(document.getElementById("budget").value) || 0;
@@ -136,8 +149,7 @@ function updateOrderLink(){
 ["robux","budget","orderRobux","username","display"].forEach(id=>{
   document.getElementById(id).addEventListener("input",updateCalculations);
 });
-// Cegah tombol WhatsApp membuka chat sebelum semua data pesanan valid.
-document.getElementById("orderButton").addEventListener("click", event=>{
+document.getElementById("orderButton").addEventListener("click",event=>{
   const requiredFields = [
     document.getElementById("username"),
     document.getElementById("display"),
@@ -148,7 +160,7 @@ document.getElementById("orderButton").addEventListener("click", event=>{
     event.preventDefault();
     emptyField.setCustomValidity("Kolom ini wajib diisi.");
     emptyField.reportValidity();
-    emptyField.addEventListener("input", ()=>emptyField.setCustomValidity(""), {once:true});
+    emptyField.addEventListener("input",()=>emptyField.setCustomValidity(""),{once:true});
     return;
   }
   const amount = Number(document.getElementById("orderRobux").value);
@@ -157,21 +169,19 @@ document.getElementById("orderButton").addEventListener("click", event=>{
     const field = document.getElementById("orderRobux");
     field.setCustomValidity("Jumlah Robux harus berupa angka bulat minimal 1.");
     field.reportValidity();
-    field.addEventListener("input", ()=>field.setCustomValidity(""), {once:true});
+    field.addEventListener("input",()=>field.setCustomValidity(""),{once:true});
   }
 });
-db.ref("rate").on("value", snapshot=>{
+db.ref("rate").on("value",snapshot=>{
   const value = Number(snapshot.val());
   if(Number.isFinite(value) && value > 0) currentRate = value;
   document.getElementById("rateLabel").textContent = "R" + currentRate.toLocaleString("id-ID");
   updateCalculations();
-}, error=>{
+},error=>{
   document.getElementById("rateLabel").textContent = "R" + currentRate;
-  console.error("Gagal membaca rate:", error);
+  console.error("Gagal membaca rate:",error);
 });
-document.getElementById("showLogin").addEventListener("click",()=>{
-  document.getElementById("loginArea").classList.toggle("hidden");
-});
+
 document.getElementById("loginButton").addEventListener("click",async()=>{
   const email = document.getElementById("adminEmail").value.trim();
   const password = document.getElementById("adminPassword").value;
@@ -189,13 +199,8 @@ document.getElementById("loginButton").addEventListener("click",async()=>{
     status.textContent = "Login gagal: " + error.message;
   }
 });
-auth.onAuthStateChanged(user=>{
-  const isAdmin = !!user && user.uid === ADMIN_UID;
-  document.getElementById("adminArea").classList.toggle("hidden",!isAdmin);
-  document.getElementById("loginArea").classList.toggle("hidden",isAdmin);
-  document.getElementById("showLogin").classList.toggle("hidden",isAdmin);
-  if(isAdmin) document.getElementById("newRate").value = currentRate;
-});
+auth.onAuthStateChanged(user=>updateAdminVisibility(user));
+
 document.getElementById("saveRate").addEventListener("click",async()=>{
   const value = Number(document.getElementById("newRate").value);
   const status = document.getElementById("adminStatus");
