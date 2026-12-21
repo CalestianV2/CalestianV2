@@ -181,8 +181,24 @@ function updateOrderLink(){
   const username = document.getElementById("username").value.trim();
   const display = document.getElementById("display").value.trim();
   const amount = Number(document.getElementById("orderRobux").value) || 0;
-  const message = `Halo Calestian, saya ingin order Robux.%0AUsername: ${encodeURIComponent(username)}%0ADisplay Name: ${encodeURIComponent(display)}%0ARobux: ${amount}%0ARate: R${currentRate}%0ATotal: ${encodeURIComponent(rupiah(amount * currentRate))}`;
-  document.getElementById("orderButton").href = "https://wa.me/6285800665604?text=" + message;
+
+  // Blok kode WhatsApp membantu admin menyalin username dan display name.
+  const message = [
+    "Halo Calestian, saya ingin order Robux.",
+    "",
+    "*Username Roblox:*",
+    "```" + username + "```",
+    "",
+    "*Display Name:*",
+    "```" + display + "```",
+    "",
+    "*Jumlah Robux:* " + amount + " Robux",
+    "*Rate:* R" + currentRate.toLocaleString("id-ID"),
+    "*Total:* " + rupiah(amount * currentRate)
+  ].join("\\n");
+
+  document.getElementById("orderButton").href =
+    "https://wa.me/6285800665604?text=" + encodeURIComponent(message);
 }
 ["robux","budget","orderRobux","username","display"].forEach(id=>{
   document.getElementById(id).addEventListener("input",updateCalculations);
