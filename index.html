@@ -8,143 +8,232 @@
 <title>CALESTIAN ROBUX</title>
 
 <style>
-:root{--bg:#080808;--panel:#141414;--white:#fff;--red:#ed1c24;--red2:#ff3b42}
+:root{
+  --bg:#080808;
+  --panel:#141414;
+  --panel2:#1b1b1b;
+  --red:#ed1c24;
+  --white:#fff;
+  --muted:#aaa;
+  --line:#292929;
+}
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
- background:radial-gradient(ellipse at 50% -12%,rgba(237,28,36,.24),transparent 42%),linear-gradient(145deg,#050505,#111 58%,#080808);
- color:var(--white);font-family:Arial,Helvetica,sans-serif;padding:22px 14px
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
 }
-main{max-width:520px;margin:auto}
-header{
- text-align:center;padding:28px 14px 23px;border:1px solid #292929;border-radius:22px;
- background:linear-gradient(150deg,#1f1f1f,#090909);box-shadow:0 14px 40px rgba(0,0,0,.38)
+main{
+  width:100%;
+  max-width:520px;
+  margin:auto;
+  padding:18px 14px 40px;
 }
-.logo{font-size:11px;letter-spacing:6px;color:#bbb;font-weight:bold}
-h1{font-size:clamp(27px,7vw,36px);letter-spacing:2px;margin:12px 0 8px}
-.sub{font-size:12px;color:#aaa}
-.tag{display:inline-block;margin-top:16px;padding:7px 12px;border:1px solid rgba(237,28,36,.5);border-radius:99px;background:rgba(237,28,36,.1);color:#ff777c;font-size:10px;font-weight:bold;letter-spacing:1.4px}
-.ratebox{background:linear-gradient(115deg,#fff,#cfcfcf);color:#111;border-radius:17px;padding:18px;text-align:center;margin:16px 0 19px}
-.ratebox small{display:block;font-size:10px;letter-spacing:2.5px;color:#555;font-weight:bold}
-.ratebox strong{font-size:34px;display:block;margin-top:5px}
-.card{background:linear-gradient(145deg,#191919,#0f0f0f);border:1px solid #353535;border-radius:17px;padding:19px;margin:14px 0;box-shadow:0 9px 24px rgba(0,0,0,.22)}
-h2{font-size:16px;margin:0 0 15px;font-weight:800}
-label{display:block;font-size:12px;color:#d0d0d0;margin:13px 0 7px;font-weight:bold}
-input,select{width:100%;padding:14px;border-radius:11px;border:1px solid #414141;background:#090909;color:#fff;font-size:15px;outline:none}
+header{text-align:center;padding:18px 0 22px}
+.logo{
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.logo span{color:var(--red)}
+.subtitle{color:var(--muted);font-size:12px;margin-top:7px}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px;
+  margin-bottom:14px;
+}
+h2{font-size:16px;margin:0 0 14px}
+label{
+  display:block;
+  color:#ccc;
+  font-size:12px;
+  margin:12px 0 7px;
+}
+input,select{
+  width:100%;
+  background:#090909;
+  border:1px solid #333;
+  color:#fff;
+  border-radius:9px;
+  padding:12px;
+  font-size:14px;
+  outline:none;
+}
 input:focus,select:focus{border-color:var(--red)}
-input::placeholder{color:#686868}
-.result{margin-top:13px;background:linear-gradient(100deg,#090909,#181111);border:1px solid #4a292a;border-radius:11px;padding:14px}
-.result span{display:block;color:#aaa;font-size:10px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1.3px}
-.result strong{font-size:22px;color:#fff}
-button{display:block;width:100%;border:0;border-radius:11px;padding:14px;font-weight:900;font-size:13px;cursor:pointer;text-align:center;letter-spacing:.8px;background:linear-gradient(110deg,#d90f18,#ff343b);color:#fff;margin-top:13px;box-shadow:0 6px 18px rgba(237,28,36,.23)}
-button.secondary{background:#262626;border:1px solid #4a4a4a;box-shadow:none}
-button:active{transform:scale(.985)}
+.result{
+  margin-top:12px;
+  padding:13px;
+  background:#0b0b0b;
+  border:1px solid #292929;
+  border-radius:10px;
+}
+.result small{color:var(--muted);font-size:11px}
+.result strong{
+  display:block;
+  font-size:21px;
+  margin-top:5px;
+  color:#fff;
+}
+button{
+  width:100%;
+  border:0;
+  border-radius:9px;
+  background:var(--red);
+  color:#fff;
+  padding:13px;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+  margin-top:13px;
+}
 button:disabled{opacity:.55;cursor:not-allowed}
-.note{color:#999;font-size:11px;line-height:1.55;margin-top:11px}
-.hidden{display:none!important}
-footer{text-align:center;color:#777;font-size:10px;padding:22px 10px 12px;letter-spacing:1.5px}
-.status{font-size:12px;color:#ccc;margin-top:8px;min-height:16px;overflow-wrap:anywhere}
-.qris-wrap{background:#fff;padding:12px;border-radius:12px;text-align:center}
-.qris-wrap img{width:100%;max-width:320px;height:auto;display:block;margin:auto}
-.order-id{overflow-wrap:anywhere;color:#ff777c;font-size:12px;line-height:1.6;background:#090909;border:1px solid #383838;padding:12px;border-radius:10px;margin-top:12px}
-.order-card{background:#090909;border:1px solid #383838;border-radius:12px;padding:14px;margin-top:12px}
-.order-card .order-title{font-size:12px;color:#ff777c;overflow-wrap:anywhere}
-.order-details{white-space:pre-line;font-size:12px;color:#ccc;line-height:1.8;margin-top:10px}
-.proof-image{display:block;width:100%;max-width:300px;height:auto;margin-top:10px;border-radius:9px;border:1px solid #444}
-@media(max-width:380px){body{padding:14px 10px}.card{padding:17px}}
+.secondary{background:#292929}
+.note,.status{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  margin-top:9px;
+  overflow-wrap:anywhere;
+}
+.red{color:#ff5555}
+.green{color:#56d68b}
+#paymentSection,#adminPanel{display:none}
+.qris{
+  display:block;
+  width:100%;
+  max-width:330px;
+  margin:14px auto;
+  border-radius:10px;
+  background:#fff;
+}
+.order-id{
+  background:#080808;
+  border:1px dashed #555;
+  border-radius:8px;
+  padding:11px;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.order-card{
+  border:1px solid #333;
+  background:#0b0b0b;
+  padding:12px;
+  border-radius:10px;
+  margin-top:10px;
+  font-size:12px;
+  line-height:1.7;
+}
+.order-card img{
+  width:100%;
+  max-width:260px;
+  display:block;
+  border-radius:8px;
+  margin-top:8px;
+}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+footer{text-align:center;color:#666;font-size:11px;margin-top:22px}
 </style>
 </head>
 
 <body>
 <main>
 <header>
- <div class="logo">WELCOME TO</div>
- <h1>CALESTIAN ROBUX</h1>
- <div class="sub">Your Robux Store • Simple • Fast</div>
- <div class="tag">OFFICIAL ORDER PAGE</div>
+  <div class="logo">CALESTIAN <span>ROBUX</span></div>
+  <div class="subtitle">WELCOME TO CALESTIAN ROBUX</div>
 </header>
 
-<section class="ratebox">
- <small>RATE SAAT INI</small>
- <strong id="rateLabel">R120</strong>
- <div class="sub">Rate diperbarui otomatis</div>
-</section>
-
 <section class="card">
- <h2>Kalkulator Robux</h2>
- <label for="robux">Jumlah Robux</label>
- <input id="robux" type="number" min="1" placeholder="Contoh: 100" inputmode="numeric">
- <div class="result"><span>Total harga</span><strong id="priceResult">Rp0</strong></div>
-</section>
-
-<section class="card">
- <h2>Kalkulator Budget</h2>
- <label for="budget">Budget kamu (Rupiah)</label>
- <input id="budget" type="number" min="1" placeholder="Contoh: 10000" inputmode="numeric">
- <div class="result"><span>Robux yang didapat</span><strong id="budgetResult">0 Robux</strong></div>
-</section>
-
-<section class="card">
- <h2>Form Pemesanan</h2>
- <label for="username">Username Roblox</label>
- <input id="username" type="text" placeholder="Masukkan username" required maxlength="40" autocomplete="off">
- <label for="display">Display Name</label>
- <input id="display" type="text" placeholder="Masukkan display name" required maxlength="40" autocomplete="off">
- <label for="orderRobux">Jumlah Robux</label>
- <input id="orderRobux" type="number" min="1" step="1" placeholder="Masukkan jumlah Robux" inputmode="numeric" required>
- <div class="result"><span>Perkiraan total</span><strong id="orderPrice">Rp0</strong></div>
- <button id="orderButton" type="button">ORDER</button>
- <div class="status" id="orderStatus"></div>
-</section>
-
-<section class="card hidden" id="paymentSection">
- <h2>Pembayaran QRIS</h2>
- <p class="note">Silakan scan QRIS untuk pesananmu. Pastikan nominal sesuai.</p>
- <div class="order-id" id="orderIdLabel"></div>
- <div class="qris-wrap" style="margin-top:14px">
-  <img src="qris.jpeg" alt="QRIS Calestian">
- </div>
- <div class="result"><span>Total pembayaran</span><strong id="paymentTotal">Rp0</strong></div>
-
- <div style="border-top:1px solid #333;margin-top:20px;padding-top:15px">
-  <h2>Upload Bukti Pembayaran</h2>
-  <p class="note">Pilih gambar bukti pembayaran. Format JPG, PNG, atau WebP. Maksimal 5 MB.</p>
-  <label for="proofFile">Pilih gambar bukti</label>
-  <input id="proofFile" type="file" accept="image/jpeg,image/png,image/webp">
-  <button id="uploadProofButton" type="button">UPLOAD BUKTI PEMBAYARAN</button>
-  <div id="proofStatus" class="status"></div>
- </div>
- <p class="note">Status pesanan: Menunggu pembayaran dan konfirmasi admin.</p>
-</section>
-
-<section class="card hidden" id="adminPanel">
- <h2>Admin Calestian</h2>
- <div id="loginArea">
-  <label for="adminEmail">Email admin Firebase</label>
-  <input id="adminEmail" type="email" placeholder="Email admin" autocomplete="username">
-  <label for="adminPassword">Password admin Firebase</label>
-  <input id="adminPassword" type="password" placeholder="Password admin" autocomplete="current-password">
-  <button id="loginButton">Login Admin</button>
-  <div id="loginStatus" class="status"></div>
- </div>
-
- <div id="adminArea" class="hidden">
-  <h2 style="margin-top:20px">Pengaturan Rate</h2>
-  <label for="newRate">Rate baru (Rupiah per Robux)</label>
-  <input id="newRate" type="number" min="1" placeholder="Contoh: 120">
-  <button id="saveRate">Simpan Rate</button>
-  <div id="adminStatus" class="status"></div>
-  <div class="result" style="margin-top:24px">
-   <span>DASHBOARD PESANAN</span>
-   <strong id="orderCount">0 Pesanan</strong>
+  <h2>Kalkulator Robux</h2>
+  <label>Jumlah Robux</label>
+  <input id="robux" type="number" min="1" placeholder="Masukkan jumlah Robux">
+  <div class="result">
+    <small>Total pembayaran</small>
+    <strong id="priceResult">Rp0</strong>
+    <div class="note">Rate saat ini: <b id="rateLabel">R120</b></div>
   </div>
-  <div id="adminOrders"><p class="note">Memuat pesanan...</p></div>
-  <button class="secondary" id="logoutButton">Keluar Admin</button>
- </div>
- <div class="note">Dashboard hanya dapat diakses akun admin yang diizinkan.</div>
 </section>
 
-<footer>© CALESTIAN ROBUX</footer>
+<section class="card">
+  <h2>Kalkulator Budget</h2>
+  <label>Budget kamu (Rupiah)</label>
+  <input id="budget" type="number" min="1" placeholder="Contoh: 50000">
+  <div class="result">
+    <small>Perkiraan Robux yang didapat</small>
+    <strong id="budgetResult">0 Robux</strong>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Order Robux</h2>
+  <label>Username Roblox</label>
+  <input id="username" type="text" placeholder="Username Roblox">
+  <label>Display Name Roblox</label>
+  <input id="display" type="text" placeholder="Display Name">
+  <label>Jumlah Robux</label>
+  <input id="orderRobux" type="number" min="1" placeholder="Masukkan jumlah Robux">
+  <div class="result">
+    <small>Total order</small>
+    <strong id="orderPrice">Rp0</strong>
+  </div>
+  <button id="orderButton">BUAT PESANAN</button>
+  <div id="orderStatus" class="status"></div>
+</section>
+
+<section class="card" id="paymentSection">
+  <h2>Pembayaran Pesanan</h2>
+  <div class="note">Silakan scan QRIS berikut sesuai nominal pesanan.</div>
+  <img class="qris" src="qris.jpeg" alt="QRIS Calestian"
+       onerror="this.style.display='none';document.getElementById('qrisError').style.display='block'">
+  <div id="qrisError" class="status red" style="display:none">
+    Gambar QRIS tidak ditemukan. Pastikan file bernama qris.jpeg ada di folder utama GitHub.
+  </div>
+  <label>ID Pesanan</label>
+  <div class="order-id" id="orderIdLabel">-</div>
+  <button class="secondary" id="copyOrderId">SALIN ID PESANAN</button>
+  <div class="result">
+    <small>Total pembayaran</small>
+    <strong id="paymentTotal">Rp0</strong>
+  </div>
+  <hr>
+  <h2>Upload Bukti Pembayaran</h2>
+  <label>Pilih gambar bukti pembayaran</label>
+  <input id="proofFile" type="file" accept="image/*">
+  <button id="uploadProofButton">UPLOAD BUKTI</button>
+  <div id="proofStatus" class="status"></div>
+  <div class="note">Pastikan bukti pembayaran sesuai dengan ID pesanan.</div>
+</section>
+
+<section class="card" id="adminPanel">
+  <h2>Admin Calestian</h2>
+  <div id="loginArea">
+    <label>Email Admin</label>
+    <input id="adminEmail" type="email" placeholder="Email admin">
+    <label>Password Admin</label>
+    <input id="adminPassword" type="password" placeholder="Password admin">
+    <button id="loginButton">LOGIN ADMIN</button>
+    <div id="loginStatus" class="status"></div>
+  </div>
+
+  <div id="adminArea" style="display:none">
+    <div class="result">
+      <small>Total pesanan</small>
+      <strong id="orderCount">0</strong>
+    </div>
+    <label>Rate Robux baru</label>
+    <input id="newRate" type="number" min="1" placeholder="Contoh: 120">
+    <button id="saveRate">SIMPAN RATE</button>
+    <div id="adminStatus" class="status"></div>
+    <hr>
+    <h2>Daftar Pesanan</h2>
+    <div id="adminOrders">Memuat pesanan...</div>
+    <button class="secondary" id="logoutButton">LOGOUT ADMIN</button>
+  </div>
+</section>
+
+<footer>CALESTIAN ROBUX · CUSTOMER SERVICE</footer>
 </main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -153,390 +242,431 @@ footer{text-align:center;color:#777;font-size:10px;padding:22px 10px 12px;letter
 
 <script>
 const firebaseConfig = {
- apiKey:"AIzaSyANygfiHyQ-B1-0B60PYoD5C1RJFJScnYg",
- authDomain:"calestianv2.firebaseapp.com",
- databaseURL:"https://calestianv2-default-rtdb.asia-southeast1.firebasedatabase.app",
- projectId:"calestianv2",
- storageBucket:"calestianv2.firebasestorage.app",
- messagingSenderId:"43877672687",
- appId:"1:43877672687:web:f52e1a02d9579b99615d1a"
+  apiKey: "AIzaSyANygfiHyQ-B1-0B60PYoD5C1RJFJScnYg",
+  authDomain: "calestianv2.firebaseapp.com",
+  databaseURL: "https://calestianv2-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "calestianv2",
+  storageBucket: "calestianv2.firebasestorage.app",
+  messagingSenderId: "43877672687",
+  appId: "1:43877672687:web:f52e1a02d9579b99615d1a"
 };
 
-const ADMIN_UID="Jg1axjnBxxTlDqF2aE4QOX05vtr1";
-const UPLOAD_API="https://calestian-api.rftemy.workers.dev";
+const ADMIN_UID = "Jg1axjnBxxTlDqF2aE4QOX05vtr1";
+const WORKER_URL = "https://calestian-api.rftemy.workers.dev";
 
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.database();
 
-let currentRate=120;
-let orderInProgress=false;
-let ordersRef=null;
-let ordersCallback=null;
-let currentOrderId=null;
+const auth = firebase.auth();
+const db = firebase.database();
 
-const rupiah=n=>"Rp"+Math.max(0,Math.floor(n||0)).toLocaleString("id-ID");
+let currentRate = 120;
+let currentOrderId = "";
+let currentBuyerUid = "";
+let ordersListener = null;
 
-function isAdminRoute(){return window.location.hash==="#admin"}
+const $ = id => document.getElementById(id);
 
-function updateAdminVisibility(user){
- const routeOpen=isAdminRoute();
- const isAdmin=!!user&&user.uid===ADMIN_UID;
- document.getElementById("adminPanel").classList.toggle("hidden",!routeOpen);
- document.getElementById("loginArea").classList.toggle("hidden",!routeOpen||isAdmin);
- document.getElementById("adminArea").classList.toggle("hidden",!routeOpen||!isAdmin);
- if(isAdmin)document.getElementById("newRate").value=currentRate;
-}
-
-function stopOrdersListener(){
- if(ordersRef&&ordersCallback)ordersRef.off("value",ordersCallback);
- ordersRef=null;
- ordersCallback=null;
+function rupiah(value){
+  return "Rp" + Math.round(Number(value) || 0).toLocaleString("id-ID");
 }
 
 function updateCalculations(){
- const amount=Number(document.getElementById("robux").value)||0;
- const budget=Number(document.getElementById("budget").value)||0;
- const orderAmount=Number(document.getElementById("orderRobux").value)||0;
- document.getElementById("priceResult").textContent=rupiah(amount*currentRate);
- document.getElementById("budgetResult").textContent=Math.floor(budget/currentRate).toLocaleString("id-ID")+" Robux";
- document.getElementById("orderPrice").textContent=rupiah(orderAmount*currentRate);
+  const robux = Number($("robux").value);
+  const budget = Number($("budget").value);
+  const orderRobux = Number($("orderRobux").value);
+
+  $("priceResult").textContent =
+    robux > 0 ? rupiah(robux * currentRate) : "Rp0";
+
+  $("budgetResult").textContent =
+    budget > 0 ? Math.floor(budget / currentRate).toLocaleString("id-ID") + " Robux" : "0 Robux";
+
+  $("orderPrice").textContent =
+    orderRobux > 0 ? rupiah(orderRobux * currentRate) : "Rp0";
 }
 
 ["robux","budget","orderRobux"].forEach(id=>{
- document.getElementById(id).addEventListener("input",updateCalculations);
+  $(id).addEventListener("input",updateCalculations);
 });
 
-// MEMBUAT PESANAN
-document.getElementById("orderButton").addEventListener("click",async()=>{
- if(orderInProgress)return;
+function showAdminRoute(){
+  $("adminPanel").style.display =
+    location.hash === "#admin" ? "block" : "none";
+}
+window.addEventListener("hashchange",showAdminRoute);
+showAdminRoute();
 
- const username=document.getElementById("username");
- const display=document.getElementById("display");
- const orderRobux=document.getElementById("orderRobux");
- const status=document.getElementById("orderStatus");
- const button=document.getElementById("orderButton");
-
- if(!username.value.trim()){
-  username.setCustomValidity("Username wajib diisi.");
-  username.reportValidity();
-  username.addEventListener("input",()=>username.setCustomValidity(""),{once:true});
-  return;
- }
- if(!display.value.trim()){
-  display.setCustomValidity("Display Name wajib diisi.");
-  display.reportValidity();
-  display.addEventListener("input",()=>display.setCustomValidity(""),{once:true});
-  return;
- }
-
- const amount=Number(orderRobux.value);
- if(!Number.isInteger(amount)||amount<1){
-  orderRobux.setCustomValidity("Jumlah Robux harus berupa angka bulat minimal 1.");
-  orderRobux.reportValidity();
-  orderRobux.addEventListener("input",()=>orderRobux.setCustomValidity(""),{once:true});
-  return;
- }
- if(!Number.isFinite(currentRate)||currentRate<=0){
-  status.textContent="Rate belum berhasil dimuat. Coba lagi.";
-  return;
- }
-
- orderInProgress=true;
- button.disabled=true;
- button.textContent="MEMPROSES...";
- status.textContent="Menghubungkan ke Firebase...";
-
- try{
-  let user=auth.currentUser;
-  if(!user){
-   const credential=await auth.signInAnonymously();
-   user=credential.user;
-  }
-  if(!user)throw new Error("Autentikasi pembeli gagal.");
-
-  const rateAtOrder=currentRate;
-  const total=amount*rateAtOrder;
-  const orderRef=db.ref("orders").push();
-  const orderId=orderRef.key;
-
-  const orderData={
-   buyerUid:user.uid,
-   username:username.value.trim(),
-   displayName:display.value.trim(),
-   robux:amount,
-   rate:rateAtOrder,
-   total:total,
-   status:"Menunggu pembayaran",
-   createdAt:firebase.database.ServerValue.TIMESTAMP
-  };
-
-  // Simpan pesanan dan penanda kepemilikan pembeli sekaligus.
-  const updates={};
-  updates["orders/"+orderId]=orderData;
-  updates["buyerOrders/"+user.uid+"/"+orderId]={
-   createdAt:firebase.database.ServerValue.TIMESTAMP
-  };
-
-  status.textContent="Menyimpan pesanan...";
-  await db.ref().update(updates);
-
-  currentOrderId=orderId;
-  document.getElementById("paymentTotal").textContent=rupiah(total);
-  document.getElementById("orderIdLabel").textContent="ID PESANAN: "+orderId;
-  document.getElementById("paymentSection").classList.remove("hidden");
-  document.getElementById("paymentSection").scrollIntoView({behavior:"smooth"});
-  status.textContent="Pesanan berhasil dibuat! Silakan lanjutkan pembayaran.";
-
- }catch(error){
-  console.error(error);
-  status.textContent="Gagal membuat pesanan: "+error.message;
- }finally{
-  orderInProgress=false;
-  button.disabled=false;
-  button.textContent="ORDER";
- }
-});
-
-// UPLOAD BUKTI KE CLOUDINARY
-document.getElementById("uploadProofButton").addEventListener("click",async()=>{
- const fileInput=document.getElementById("proofFile");
- const button=document.getElementById("uploadProofButton");
- const status=document.getElementById("proofStatus");
- const file=fileInput.files[0];
-
- if(!currentOrderId){
-  status.textContent="ID pesanan tidak ditemukan. Buat pesanan terlebih dahulu.";
-  return;
- }
- if(!file){
-  status.textContent="Pilih gambar bukti pembayaran terlebih dahulu.";
-  return;
- }
-
- const allowedTypes=["image/jpeg","image/png","image/webp"];
- if(!allowedTypes.includes(file.type)){
-  status.textContent="Format harus JPG, PNG, atau WebP.";
-  return;
- }
- if(file.size>5*1024*1024){
-  status.textContent="Ukuran gambar maksimal 5 MB.";
-  return;
- }
-
- const user=auth.currentUser;
- if(!user){
-  status.textContent="Sesi pembeli tidak ditemukan. Buat pesanan kembali.";
-  return;
- }
-
- button.disabled=true;
- button.textContent="MENGUNGGAH...";
- status.textContent="Meminta izin upload...";
-
- try{
-  const token=await user.getIdToken(true);
-
-  const signResponse=await fetch(UPLOAD_API+"/sign-upload",{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "Authorization":"Bearer "+token
-   },
-   body:JSON.stringify({orderId:currentOrderId})
-  });
-
-  const signed=await signResponse.json();
-  if(!signResponse.ok||!signed.signature){
-   throw new Error(signed.error||"Gagal mendapatkan tanda tangan upload.");
-  }
-
-  status.textContent="Mengunggah gambar ke Cloudinary...";
-
-  const formData=new FormData();
-  formData.append("file",file);
-  formData.append("api_key",signed.apiKey);
-  formData.append("timestamp",String(signed.timestamp));
-  formData.append("folder",signed.folder);
-  formData.append("public_id",signed.publicId);
-  formData.append("signature",signed.signature);
-
-  const uploadResponse=await fetch(signed.uploadUrl,{
-   method:"POST",
-   body:formData
-  });
-
-  const uploaded=await uploadResponse.json();
-  if(!uploadResponse.ok||!uploaded.secure_url){
-   throw new Error(uploaded.error?.message||"Upload Cloudinary gagal.");
-  }
-
-  status.textContent="Menyimpan data bukti ke Firebase...";
-
-  await db.ref("proofsByOrder/"+currentOrderId).set({
-   buyerUid:user.uid,
-   secureUrl:uploaded.secure_url,
-   publicId:uploaded.public_id,
-   createdAt:firebase.database.ServerValue.TIMESTAMP
-  });
-
-  status.textContent="Bukti berhasil diunggah! Menunggu pemeriksaan admin.";
-  fileInput.value="";
-  button.textContent="BUKTI BERHASIL DIUNGGAH";
-
- }catch(error){
-  console.error(error);
-  status.textContent="Upload gagal: "+error.message;
-  button.textContent="COBA UPLOAD LAGI";
- }finally{
-  button.disabled=false;
- }
-});
-
-// RATE FIREBASE
 db.ref("rate").on("value",snapshot=>{
- const value=Number(snapshot.val());
- if(Number.isFinite(value)&&value>0)currentRate=value;
- document.getElementById("rateLabel").textContent="R"+currentRate.toLocaleString("id-ID");
- updateCalculations();
+  const value = Number(snapshot.val());
+  if(Number.isFinite(value) && value > 0){
+    currentRate = value;
+    $("rateLabel").textContent = "R" + currentRate;
+    $("newRate").value = currentRate;
+    updateCalculations();
+  }
 },error=>{
- console.error("Gagal membaca rate:",error);
+  console.error("Rate error:",error);
 });
 
-// LOGIN ADMIN
-document.getElementById("loginButton").addEventListener("click",async()=>{
- const email=document.getElementById("adminEmail").value.trim();
- const password=document.getElementById("adminPassword").value;
- const status=document.getElementById("loginStatus");
- status.textContent="Sedang masuk...";
-
- try{
-  const credential=await auth.signInWithEmailAndPassword(email,password);
-  if(credential.user.uid!==ADMIN_UID){
-   await auth.signOut();
-   status.textContent="Akun ini bukan admin yang diizinkan.";
-   return;
+async function ensureBuyerLogin(){
+  if(auth.currentUser && auth.currentUser.isAnonymous){
+    return auth.currentUser;
   }
-  status.textContent="Login berhasil.";
- }catch(error){
-  status.textContent="Login gagal: "+error.message;
- }
-});
-
-// TAMPILKAN BUKTI PEMBAYARAN PADA ADMIN
-async function showOrderProof(card,orderId){
- const area=document.createElement("div");
- area.className="status";
- area.textContent="Memeriksa bukti pembayaran...";
- card.appendChild(area);
-
- try{
-  const snapshot=await db.ref("proofsByOrder/"+orderId).once("value");
-  const proof=snapshot.val();
-
-  area.textContent="";
-  if(!proof||!proof.secureUrl){
-   area.textContent="Belum ada bukti pembayaran.";
-   return;
+  if(auth.currentUser && auth.currentUser.uid !== ADMIN_UID){
+    return auth.currentUser;
   }
-
-  // Hanya tampilkan URL gambar Cloudinary yang valid.
-  if(!proof.secureUrl.startsWith("https://res.cloudinary.com/")){
-   area.textContent="Alamat bukti tidak valid.";
-   return;
-  }
-
-  const heading=document.createElement("div");
-  heading.className="status";
-  heading.textContent="Bukti pembayaran:";
-  const image=document.createElement("img");
-  image.className="proof-image";
-  image.src=proof.secureUrl;
-  image.alt="Bukti pembayaran pesanan";
-  image.loading="lazy";
-
-  const link=document.createElement("a");
-  link.href=proof.secureUrl;
-  link.target="_blank";
-  link.rel="noopener noreferrer";
-  link.textContent="Buka gambar bukti";
-  link.style.color="#ff777c";
-  link.style.fontSize="12px";
-  link.style.display="inline-block";
-  link.style.marginTop="8px";
-
-  area.append(heading,image,link);
- }catch(error){
-  console.error(error);
-  area.textContent="Gagal memuat bukti: "+error.message;
- }
+  const credential = await auth.signInAnonymously();
+  return credential.user;
 }
 
-// DASHBOARD PESANAN ADMIN
-function loadAdminOrders(user){
- stopOrdersListener();
- const container=document.getElementById("adminOrders");
- const count=document.getElementById("orderCount");
+$("orderButton").addEventListener("click",async()=>{
+  const username = $("username").value.trim();
+  const displayName = $("display").value.trim();
+  const robux = Number($("orderRobux").value);
 
- if(!user||user.uid!==ADMIN_UID||!isAdminRoute()){
-  container.textContent="";
-  count.textContent="0 Pesanan";
-  return;
- }
-
- container.textContent="Memuat pesanan...";
- ordersRef=db.ref("orders");
-
- ordersCallback=snapshot=>{
-  container.innerHTML="";
-
-  if(!snapshot.exists()){
-   count.textContent="0 Pesanan";
-   container.textContent="Belum ada pesanan.";
-   return;
+  if(!username || !displayName || !Number.isInteger(robux) || robux < 1){
+    $("orderStatus").textContent = "Lengkapi username, display name, dan jumlah Robux terlebih dahulu.";
+    $("orderStatus").className = "status red";
+    return;
   }
 
-  const orders=[];
-  snapshot.forEach(child=>{
-   orders.push({id:child.key,...child.val()});
+  const button = $("orderButton");
+  button.disabled = true;
+  button.textContent = "MEMBUAT PESANAN...";
+  $("orderStatus").textContent = "";
+
+  try{
+    const user = await ensureBuyerLogin();
+    const orderRef = db.ref("orders").push();
+    const orderId = orderRef.key;
+    const total = robux * currentRate;
+
+    const orderData = {
+      buyerUid: user.uid,
+      username: username,
+      displayName: displayName,
+      robux: robux,
+      rate: currentRate,
+      total: total,
+      status: "Menunggu pembayaran",
+      createdAt: firebase.database.ServerValue.TIMESTAMP
+    };
+
+    const updates = {};
+    updates["orders/" + orderId] = orderData;
+    updates["buyerOrders/" + user.uid + "/" + orderId] = {
+      createdAt: firebase.database.ServerValue.TIMESTAMP
+    };
+
+    await db.ref().update(updates);
+
+    currentOrderId = orderId;
+    currentBuyerUid = user.uid;
+
+    $("orderIdLabel").textContent = orderId;
+    $("paymentTotal").textContent = rupiah(total);
+    $("paymentSection").style.display = "block";
+    $("proofStatus").textContent = "";
+    $("proofFile").value = "";
+
+    $("orderStatus").textContent = "Pesanan berhasil dibuat. Silakan lanjutkan pembayaran.";
+    $("orderStatus").className = "status green";
+
+    $("paymentSection").scrollIntoView({behavior:"smooth"});
+  }catch(error){
+    console.error("Order error:",error);
+    $("orderStatus").textContent = "Gagal membuat pesanan: " + error.message;
+    $("orderStatus").className = "status red";
+  }finally{
+    button.disabled = false;
+    button.textContent = "BUAT PESANAN";
+  }
+});
+
+$("copyOrderId").addEventListener("click",async()=>{
+  if(!currentOrderId) return;
+  try{
+    await navigator.clipboard.writeText(currentOrderId);
+    $("copyOrderId").textContent = "ID BERHASIL DISALIN";
+    setTimeout(()=>$("copyOrderId").textContent="SALIN ID PESANAN",1800);
+  }catch(error){
+    $("proofStatus").textContent = "ID Pesanan: " + currentOrderId;
+  }
+});
+
+$("uploadProofButton").addEventListener("click",async()=>{
+  const file = $("proofFile").files[0];
+
+  if(!currentOrderId || !currentBuyerUid){
+    $("proofStatus").textContent = "Buat pesanan terlebih dahulu.";
+    $("proofStatus").className = "status red";
+    return;
+  }
+  if(!file){
+    $("proofStatus").textContent = "Pilih gambar bukti pembayaran terlebih dahulu.";
+    $("proofStatus").className = "status red";
+    return;
+  }
+  if(!file.type.startsWith("image/")){
+    $("proofStatus").textContent = "File harus berupa gambar.";
+    $("proofStatus").className = "status red";
+    return;
+  }
+  if(file.size > 8 * 1024 * 1024){
+    $("proofStatus").textContent = "Ukuran gambar maksimal 8 MB.";
+    $("proofStatus").className = "status red";
+    return;
+  }
+
+  const button = $("uploadProofButton");
+  button.disabled = true;
+  button.textContent = "MENGUPLOAD...";
+  $("proofStatus").textContent = "Sedang mengupload bukti pembayaran...";
+
+  try{
+    const user = auth.currentUser;
+    if(!user || user.uid !== currentBuyerUid){
+      throw new Error("Sesi pembeli tidak cocok. Muat ulang halaman dan buat pesanan baru.");
+    }
+
+    const token = await user.getIdToken(true);
+    const signResponse = await fetch(WORKER_URL + "/sign-upload",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer " + token
+      },
+      body:JSON.stringify({orderId:currentOrderId})
+    });
+
+    const signData = await signResponse.json();
+    if(!signResponse.ok){
+      throw new Error(signData.error || signData.message || "Gagal meminta tanda tangan upload dari Worker.");
+    }
+
+    const cloudName = signData.cloudName || signData.cloud_name || "qmckocst";
+    const apiKey = signData.apiKey || signData.api_key;
+    const timestamp = signData.timestamp;
+    const signature = signData.signature;
+    const folder = signData.folder || "calestian/payment-proofs";
+    const publicId = signData.publicId || signData.public_id;
+
+    if(!apiKey || !timestamp || !signature || !publicId){
+      throw new Error("Respons Worker belum berisi apiKey, timestamp, signature, dan publicId. Perlu dicocokkan dengan kode Worker.");
+    }
+
+    const formData = new FormData();
+    formData.append("file",file);
+    formData.append("api_key",apiKey);
+    formData.append("timestamp",timestamp);
+    formData.append("signature",signature);
+    formData.append("folder",folder);
+    formData.append("public_id",publicId);
+
+    const uploadResponse = await fetch(
+      "https://api.cloudinary.com/v1_1/" + cloudName + "/image/upload",
+      {method:"POST",body:formData}
+    );
+
+    const uploadData = await uploadResponse.json();
+    if(!uploadResponse.ok){
+      throw new Error(uploadData.error?.message || "Upload ke Cloudinary gagal.");
+    }
+
+    const proofData = {
+      buyerUid:currentBuyerUid,
+      secureUrl:uploadData.secure_url,
+      publicId:uploadData.public_id,
+      createdAt:firebase.database.ServerValue.TIMESTAMP
+    };
+
+    await db.ref("proofsByOrder/" + currentOrderId).set(proofData);
+
+    $("proofStatus").textContent = "Bukti berhasil diupload. Admin akan memeriksa pesanan kamu.";
+    $("proofStatus").className = "status green";
+  }catch(error){
+    console.error("Upload proof error:",error);
+    $("proofStatus").textContent = "Upload gagal: " + error.message;
+    $("proofStatus").className = "status red";
+  }finally{
+    button.disabled = false;
+    button.textContent = "UPLOAD BUKTI";
+  }
+});
+
+$("loginButton").addEventListener("click",async()=>{
+  const email = $("adminEmail").value.trim();
+  const password = $("adminPassword").value;
+
+  if(!email || !password){
+    $("loginStatus").textContent = "Masukkan email dan password admin.";
+    $("loginStatus").className = "status red";
+    return;
+  }
+
+  $("loginButton").disabled = true;
+  $("loginStatus").textContent = "Memeriksa akun...";
+
+  try{
+    const credential = await auth.signInWithEmailAndPassword(email,password);
+    if(credential.user.uid !== ADMIN_UID){
+      await auth.signOut();
+      throw new Error("Akun ini bukan akun admin Calestian.");
+    }
+    $("loginStatus").textContent = "Login berhasil.";
+    $("loginStatus").className = "status green";
+    showAdminArea();
+  }catch(error){
+    $("loginStatus").textContent = "Login gagal: " + error.message;
+    $("loginStatus").className = "status red";
+  }finally{
+    $("loginButton").disabled = false;
+  }
+});
+
+function showAdminArea(){
+  if(auth.currentUser && auth.currentUser.uid === ADMIN_UID){
+    $("loginArea").style.display = "none";
+    $("adminArea").style.display = "block";
+    startOrdersListener();
+  }else{
+    $("loginArea").style.display = "block";
+    $("adminArea").style.display = "none";
+    stopOrdersListener();
+  }
+}
+
+function stopOrdersListener(){
+  if(ordersListener){
+    db.ref("orders").off("value",ordersListener);
+    ordersListener = null;
+  }
+}
+
+function startOrdersListener(){
+  stopOrdersListener();
+
+  ordersListener = snapshot=>{
+    const orders = [];
+    snapshot.forEach(child=>{
+      orders.push({id:child.key,...child.val()});
+    });
+    orders.sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
+
+    $("orderCount").textContent = orders.length;
+    $("adminOrders").innerHTML = "";
+
+    if(!orders.length){
+      $("adminOrders").textContent = "Belum ada pesanan.";
+      return;
+    }
+
+    orders.forEach(order=>{
+      const card = document.createElement("div");
+      card.className = "order-card";
+
+      const title = document.createElement("b");
+      title.textContent = "Pesanan " + order.id;
+      card.appendChild(title);
+
+      const info = document.createElement("div");
+      info.textContent =
+        "Username: " + (order.username || "-") +
+        " | Display: " + (order.displayName || "-") +
+        " | Robux: " + (order.robux || 0) +
+        " | Total: " + rupiah(order.total);
+      card.appendChild(info);
+
+      const label = document.createElement("label");
+      label.textContent = "Status pesanan";
+      card.appendChild(label);
+
+      const select = document.createElement("select");
+      const statuses = [
+        "Menunggu pembayaran",
+        "Menunggu verifikasi",
+        "Diproses",
+        "Selesai",
+        "Dibatalkan"
+      ];
+
+      statuses.forEach(value=>{
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        select.appendChild(option);
+      });
+
+      select.value = statuses.includes(order.status)
+        ? order.status
+        : "Menunggu pembayaran";
+
+      const save = document.createElement("button");
+      save.textContent = "SIMPAN STATUS";
+      save.addEventListener("click",async()=>{
+        save.disabled = true;
+        try{
+          await db.ref("orders/" + order.id + "/status").set(select.value);
+          $("adminStatus").textContent = "Status pesanan berhasil diperbarui.";
+          $("adminStatus").className = "status green";
+        }catch(error){
+          $("adminStatus").textContent = "Gagal menyimpan status: " + error.message;
+          $("adminStatus").className = "status red";
+        }finally{
+          save.disabled = false;
+        }
+      });
+
+      card.appendChild(select);
+      card.appendChild(save);
+
+      const proofArea = document.createElement("div");
+      proofArea.className = "note";
+      proofArea.textContent = "Memeriksa bukti pembayaran...";
+      card.appendChild(proofArea);
+
+      db.ref("proofsByOrder/" + order.id).once("value")
+        .then(proofSnapshot=>{
+          const proof = proofSnapshot.val();
+          proofArea.textContent = "";
+
+          if(proof && proof.secureUrl &&
+             proof.secureUrl.startsWith("https://res.cloudinary.com/")){
+            const proofTitle = document.createElement("div");
+            proofTitle.textContent = "Bukti pembayaran:";
+            proofArea.appendChild(proofTitle);
+
+            const image = document.createElement("img");
+            image.src = proof.secureUrl;
+            image.alt = "Bukti pembayaran pesanan " + order.id;
+            proofArea.appendChild(image);
+
+            const link = document.createElement("a");
+            link.href = proof.secureUrl;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = "Buka gambar bukti";
+            link.style.color = "#ff5555";
+            proofArea.appendChild(link);
+          }else{
+            proofArea.textContent = "Belum ada bukti pembayaran.";
+          }
+        })
+        .catch(error=>{
+          proofArea.textContent = "Bukti belum bisa dimuat: " + error.message;
+        });
+
+      $("adminOrders").appendChild(card);
+    });
+  };
+
+  db.ref("orders").on("value",ordersListener,error=>{
+    $("adminOrders").textContent = "Gagal memuat pesanan: " + error.message;
   });
-  orders.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  count.textContent=orders.length+" Pesanan";
+}
 
-  orders.forEach(order=>{
-   const card=document.createElement("div");
-   card.className="order-card";
-
-   const title=document.createElement("div");
-   title.className="order-title";
-   title.textContent="ID PESANAN: "+order.id;
-
-   const details=document.createElement("div");
-   details.className="order-details";
-   const date=order.createdAt?new Date(order.createdAt).toLocaleString("id-ID"):"Belum tersedia";
-
-   details.textContent=
-    "Username: "+(order.username||"-")+"\n"+
-    "Display Name: "+(order.displayName||"-")+"\n"+
-    "Robux: "+(order.robux||0)+"\n"+
-    "Rate: R"+(order.rate||0)+"\n"+
-    "Total: "+rupiah(order.total)+"\n"+
-    "Status: "+(order.status||"-")+"\n"+
-    "Tanggal: "+date;
-
-   const label=document.createElement("label");
-   label.textContent="Status pesanan";
-
-   const select=document.createElement("select");
-   const statuses=["Menunggu pembayaran","Pembayaran diterima","Diproses","Selesai","Ditolak"];
-
-   statuses.forEach(value=>{
-    const option=document.createElement("option");
-    option.value=value;
-    option.textContent=value;
-    select.appendChild(option);
-   });
-
-   select.value=statuses.includes(order.status)?order.status:"Menunggu pembayaran";
-
-   const save=document.createElement
+$("saveRate").addEventListener("click",async()=>{
+  const newRate = Number($("newRate").value);
+  if(!Number.isFinite(newRate) || newRate < 1){
+    $("adminStatus").textContent = "Masukkan rate yang benar.";
+    $("adminStat
