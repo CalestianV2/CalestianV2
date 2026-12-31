@@ -30,11 +30,7 @@ main{
   padding:18px 14px 40px;
 }
 header{text-align:center;padding:18px 0 22px}
-.logo{
-  font-size:28px;
-  font-weight:900;
-  letter-spacing:2px;
-}
+.logo{font-size:28px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--red)}
 .subtitle{color:var(--muted);font-size:12px;margin-top:7px}
 .card{
@@ -74,7 +70,6 @@ input:focus,select:focus{border-color:var(--red)}
   display:block;
   font-size:21px;
   margin-top:5px;
-  color:#fff;
 }
 button{
   width:100%;
@@ -99,7 +94,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 }
 .red{color:#ff5555}
 .green{color:#56d68b}
-#paymentSection,#adminPanel{display:none}
+#paymentSection,#adminPanel,#chatSection{display:none}
 .qris{
   display:block;
   width:100%;
@@ -125,15 +120,57 @@ button:disabled{opacity:.55;cursor:not-allowed}
   font-size:12px;
   line-height:1.7;
 }
-.order-card img{
-  width:100%;
-  max-width:260px;
-  display:block;
-  border-radius:8px;
-  margin-top:8px;
-}
 hr{border:0;border-top:1px solid var(--line);margin:15px 0}
 footer{text-align:center;color:#666;font-size:11px;margin-top:22px}
+
+/* LIVE CHAT */
+.chat-box{
+  height:340px;
+  overflow-y:auto;
+  background:#090909;
+  border:1px solid #292929;
+  border-radius:12px;
+  padding:12px;
+}
+.chat-message{
+  max-width:85%;
+  padding:10px 12px;
+  border-radius:12px;
+  margin:9px 0;
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.chat-message.customer{
+  background:#292929;
+  margin-left:auto;
+  border-bottom-right-radius:3px;
+}
+.chat-message.admin{
+  background:#681216;
+  margin-right:auto;
+  border-bottom-left-radius:3px;
+}
+.chat-meta{
+  font-size:10px;
+  color:#ccc;
+  margin-bottom:4px;
+}
+.chat-input-row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-top:10px;
+}
+.chat-input-row input{
+  flex:1;
+  min-width:0;
+}
+.chat-input-row button{
+  width:85px;
+  margin:0;
+  padding:12px 8px;
+}
 </style>
 </head>
 
@@ -180,37 +217,60 @@ footer{text-align:center;color:#666;font-size:11px;margin-top:22px}
   <button id="orderButton">BUAT PESANAN</button>
   <div id="orderStatus" class="status"></div>
 </section>
+
 <section class="card" id="paymentSection">
   <h2>Pembayaran Pesanan</h2>
-  <div class="note">Silakan scan QRIS berikut sesuai nominal pesanan.</div>
+  <div class="note">Silakan scan QRIS sesuai nominal pesanan.</div>
+
   <img class="qris" src="qris.jpeg" alt="QRIS Calestian"
-       onerror="this.style.display='none';document.getElementById('qrisError').style.display='block'">
+  onerror="this.style.display='none';document.getElementById('qrisError').style.display='block'">
+
   <div id="qrisError" class="status red" style="display:none">
-    Gambar QRIS tidak ditemukan. Pastikan file bernama qris.jpeg ada di folder utama GitHub.
+    Gambar QRIS tidak ditemukan. Periksa file qris.jpeg.
   </div>
+
   <label>ID Pesanan</label>
   <div class="order-id" id="orderIdLabel">-</div>
+
   <button class="secondary" id="copyOrderId">SALIN ID PESANAN</button>
+
   <div class="result">
     <small>Total pembayaran</small>
     <strong id="paymentTotal">Rp0</strong>
   </div>
-  <hr>
-  <h2>Upload Bukti Pembayaran</h2>
-  <label>Pilih gambar bukti pembayaran</label>
-  <input id="proofFile" type="file" accept="image/*">
-  <button id="uploadProofButton">UPLOAD BUKTI</button>
-  <div id="proofStatus" class="status"></div>
-  <div class="note">Pastikan bukti pembayaran sesuai dengan ID pesanan.</div>
+
+  <button id="openChatButton">LANJUTKAN OBROLAN</button>
+  <div class="note">Hubungi admin langsung melalui live chat website.</div>
 </section>
 
+<section class="card" id="chatSection">
+  <h2>LIVE CHAT CALESTIAN</h2>
+  <div class="note">ID Pesanan:</div>
+  <div class="order-id" id="chatOrderId">-</div>
+
+  <div class="chat-box" id="chatMessages">
+    <div class="note">Memuat percakapan...</div>
+  </div>
+
+  <div class="chat-input-row">
+    <input id="chatInput" type="text" maxlength="1000"
+    placeholder="Tulis pesan...">
+    <button id="sendChatButton">KIRIM</button>
+  </div>
+
+  <div id="chatStatus" class="status"></div>
+  <button class="secondary" id="backPaymentButton">KEMBALI KE QRIS</button>
+</section>
 <section class="card" id="adminPanel">
   <h2>Admin Calestian</h2>
+
   <div id="loginArea">
     <label>Email Admin</label>
     <input id="adminEmail" type="email" placeholder="Email admin">
+
     <label>Password Admin</label>
     <input id="adminPassword" type="password" placeholder="Password admin">
+
     <button id="loginButton">LOGIN ADMIN</button>
     <div id="loginStatus" class="status"></div>
   </div>
@@ -220,13 +280,21 @@ footer{text-align:center;color:#666;font-size:11px;margin-top:22px}
       <small>Total pesanan</small>
       <strong id="orderCount">0</strong>
     </div>
+
     <label>Rate Robux baru</label>
     <input id="newRate" type="number" min="1" placeholder="Contoh: 120">
+
     <button id="saveRate">SIMPAN RATE</button>
     <div id="adminStatus" class="status"></div>
+
     <hr>
     <h2>Daftar Pesanan</h2>
     <div id="adminOrders">Memuat pesanan...</div>
+
+    <hr>
+    <h2>Chat Customer</h2>
+    <div id="adminChats">Pilih pesanan untuk membuka chat.</div>
+
     <button class="secondary" id="logoutButton">LOGOUT ADMIN</button>
   </div>
 </section>
@@ -250,7 +318,6 @@ const firebaseConfig = {
 };
 
 const ADMIN_UID = "Jg1axjnBxxTlDqF2aE4QOX05vtr1";
-const WORKER_URL = "https://calestian-api.rftemy.workers.dev";
 
 firebase.initializeApp(firebaseConfig);
 
@@ -261,11 +328,14 @@ let currentRate = 120;
 let currentOrderId = "";
 let currentBuyerUid = "";
 let ordersListener = null;
+let customerChatListener = null;
+let adminChatListener = null;
+let selectedAdminChat = "";
 
 const $ = id => document.getElementById(id);
 
 function rupiah(value){
-  return "Rp" + Math.round(Number(value) || 0).toLocaleString("id-ID");
+  return "Rp" + Math.round(Number(value)||0).toLocaleString("id-ID");
 }
 
 function updateCalculations(){
@@ -278,11 +348,11 @@ function updateCalculations(){
 
   $("budgetResult").textContent =
     budget > 0
-      ? Math.floor(budget / currentRate).toLocaleString("id-ID") + " Robux"
+      ? Math.floor(budget/currentRate).toLocaleString("id-ID")+" Robux"
       : "0 Robux";
 
   $("orderPrice").textContent =
-    orderRobux > 0 ? rupiah(orderRobux * currentRate) : "Rp0";
+    orderRobux > 0 ? rupiah(orderRobux*currentRate) : "Rp0";
 }
 
 ["robux","budget","orderRobux"].forEach(id=>{
@@ -302,13 +372,11 @@ db.ref("rate").on("value",snapshot=>{
 
   if(Number.isFinite(value) && value > 0){
     currentRate = value;
-    $("rateLabel").textContent = "R" + currentRate;
+    $("rateLabel").textContent = "R"+currentRate;
     $("newRate").value = currentRate;
     updateCalculations();
   }
-},error=>{
-  console.error("Rate error:",error);
-});
+},error=>console.error("Rate error:",error));
 
 async function ensureBuyerLogin(){
   if(auth.currentUser && auth.currentUser.uid !== ADMIN_UID){
@@ -326,7 +394,7 @@ $("orderButton").addEventListener("click",async()=>{
 
   if(!username || !displayName || !Number.isInteger(robux) || robux < 1){
     $("orderStatus").textContent =
-      "Lengkapi username, display name, dan jumlah Robux terlebih dahulu.";
+      "Lengkapi username, display name, dan jumlah Robux.";
     $("orderStatus").className = "status red";
     return;
   }
@@ -334,7 +402,6 @@ $("orderButton").addEventListener("click",async()=>{
   const button = $("orderButton");
   button.disabled = true;
   button.textContent = "MEMBUAT PESANAN...";
-  $("orderStatus").textContent = "";
 
   try{
     const user = await ensureBuyerLogin();
@@ -343,20 +410,20 @@ $("orderButton").addEventListener("click",async()=>{
     const total = robux * currentRate;
 
     const orderData = {
-      buyerUid: user.uid,
-      username: username,
-      displayName: displayName,
-      robux: robux,
-      rate: currentRate,
-      total: total,
-      status: "Menunggu pembayaran",
-      createdAt: firebase.database.ServerValue.TIMESTAMP
+      buyerUid:user.uid,
+      username,
+      displayName,
+      robux,
+      rate:currentRate,
+      total,
+      status:"Menunggu pembayaran",
+      createdAt:firebase.database.ServerValue.TIMESTAMP
     };
 
     const updates = {};
-    updates["orders/" + orderId] = orderData;
-    updates["buyerOrders/" + user.uid + "/" + orderId] = {
-      createdAt: firebase.database.ServerValue.TIMESTAMP
+    updates["orders/"+orderId] = orderData;
+    updates["buyerOrders/"+user.uid+"/"+orderId] = {
+      createdAt:firebase.database.ServerValue.TIMESTAMP
     };
 
     await db.ref().update(updates);
@@ -367,19 +434,17 @@ $("orderButton").addEventListener("click",async()=>{
     $("orderIdLabel").textContent = orderId;
     $("paymentTotal").textContent = rupiah(total);
     $("paymentSection").style.display = "block";
-    $("proofStatus").textContent = "";
-    $("proofFile").value = "";
+    $("chatSection").style.display = "none";
 
     $("orderStatus").textContent =
-      "Pesanan berhasil dibuat. Silakan lanjutkan pembayaran.";
+      "Pesanan berhasil dibuat. Silakan scan QRIS.";
     $("orderStatus").className = "status green";
 
     $("paymentSection").scrollIntoView({behavior:"smooth"});
 
   }catch(error){
-    console.error("Order error:",error);
     $("orderStatus").textContent =
-      "Gagal membuat pesanan: " + error.message;
+      "Gagal membuat pesanan: "+error.message;
     $("orderStatus").className = "status red";
   }finally{
     button.disabled = false;
@@ -388,178 +453,287 @@ $("orderButton").addEventListener("click",async()=>{
 });
 
 $("copyOrderId").addEventListener("click",async()=>{
-  if(!currentOrderId) return;
+  if(!currentOrderId)return;
 
   try{
     await navigator.clipboard.writeText(currentOrderId);
     $("copyOrderId").textContent = "ID BERHASIL DISALIN";
-
-    setTimeout(()=>{
-      $("copyOrderId").textContent = "SALIN ID PESANAN";
-    },1800);
-
   }catch(error){
-    $("proofStatus").textContent =
-      "ID Pesanan: " + currentOrderId;
+    $("orderStatus").textContent = "ID Pesanan: "+currentOrderId;
   }
 });
 </script>
 <script>
-/* UPLOAD BUKTI PEMBAYARAN - VERSI DIAGNOSTIK */
-$("uploadProofButton").addEventListener("click",async()=>{
-  const file = $("proofFile").files[0];
-  const status = $("proofStatus");
-  const button = $("uploadProofButton");
+/* FORMAT WAKTU CHAT */
+function chatTime(timestamp){
+  if(!timestamp) return "";
+  return new Date(timestamp).toLocaleString("id-ID",{
+    hour:"2-digit",
+    minute:"2-digit",
+    day:"2-digit",
+    month:"short"
+  });
+}
 
-  if(!currentOrderId || !currentBuyerUid){
-    status.textContent = "Buat pesanan terlebih dahulu.";
+/* TAMPILKAN PESAN */
+function renderChatMessages(containerId,snapshot){
+  const container = $(containerId);
+  container.innerHTML = "";
+
+  if(!snapshot.exists()){
+    container.textContent = "Belum ada pesan. Mulai percakapan!";
+    return;
+  }
+
+  snapshot.forEach(child=>{
+    const message = child.val();
+
+    const bubble = document.createElement("div");
+    bubble.className =
+      "chat-message " +
+      (message.senderRole === "admin" ? "admin" : "customer");
+
+    const meta = document.createElement("div");
+    meta.className = "chat-meta";
+    meta.textContent =
+      (message.senderRole === "admin" ? "ADMIN CALESTIAN" : "CUSTOMER") +
+      " · " + chatTime(message.createdAt);
+
+    const content = document.createElement("div");
+    content.textContent = message.text || "";
+
+    bubble.appendChild(meta);
+    bubble.appendChild(content);
+    container.appendChild(bubble);
+  });
+
+  container.scrollTop = container.scrollHeight;
+}
+
+/* HENTIKAN LISTENER CHAT CUSTOMER */
+function stopCustomerChat(){
+  if(customerChatListener && currentOrderId){
+    db.ref("chats/"+currentOrderId).off("value",customerChatListener);
+  }
+  customerChatListener = null;
+}
+
+/* BUKA CHAT CUSTOMER */
+$("openChatButton").addEventListener("click",async()=>{
+  if(!currentOrderId){
+    $("chatStatus").textContent = "ID pesanan tidak ditemukan.";
+    $("chatStatus").className = "status red";
+    return;
+  }
+
+  const button = $("openChatButton");
+  button.disabled = true;
+  button.textContent = "MEMBUKA CHAT...";
+
+  try{
+    const user = await ensureBuyerLogin();
+
+    if(user.uid !== currentBuyerUid){
+      throw new Error("Sesi customer tidak sesuai pesanan.");
+    }
+
+    const orderSnapshot =
+      await db.ref("orders/"+currentOrderId).once("value");
+
+    if(!orderSnapshot.exists() ||
+       orderSnapshot.val().buyerUid !== user.uid){
+      throw new Error("Pesanan tidak ditemukan atau bukan milikmu.");
+    }
+
+    $("chatOrderId").textContent = currentOrderId;
+    $("paymentSection").style.display = "none";
+    $("chatSection").style.display = "block";
+
+    stopCustomerChat();
+
+    customerChatListener = snapshot=>{
+      renderChatMessages("chatMessages",snapshot);
+    };
+
+    db.ref("chats/"+currentOrderId)
+      .orderByChild("createdAt")
+      .on("value",customerChatListener,error=>{
+        $("chatStatus").textContent =
+          "Gagal memuat chat: "+error.message;
+        $("chatStatus").className = "status red";
+      });
+
+    $("chatStatus").textContent = "Kamu terhubung ke live chat.";
+    $("chatStatus").className = "status green";
+    $("chatSection").scrollIntoView({behavior:"smooth"});
+
+  }catch(error){
+    $("chatStatus").textContent = error.message;
+    $("chatStatus").className = "status red";
+  }finally{
+    button.disabled = false;
+    button.textContent = "LANJUTKAN OBROLAN";
+  }
+});
+
+/* KIRIM PESAN */
+async function sendChatMessage(orderId,role,inputId,statusId,buttonId){
+  const input = $(inputId);
+  const status = $(statusId);
+  const button = $(buttonId);
+  const message = input.value.trim();
+
+  if(!message)return;
+
+  if(message.length > 1000){
+    status.textContent = "Pesan maksimal 1000 karakter.";
     status.className = "status red";
     return;
   }
 
-  if(!file){
-    status.textContent = "Pilih gambar bukti pembayaran.";
-    status.className = "status red";
-    return;
-  }
+  const user = auth.currentUser;
 
-  if(!file.type.startsWith("image/") || file.size > 8*1024*1024){
-    status.textContent = "File harus berupa gambar maksimal 8 MB.";
+  if(!user){
+    status.textContent = "Sesi login tidak tersedia. Muat ulang website.";
     status.className = "status red";
     return;
   }
 
   button.disabled = true;
-  button.textContent = "MENGUPLOAD...";
-
-  let stage = "Memeriksa sesi login";
-
-  async function fetchWithTimeout(url,options,ms){
-    const controller = new AbortController();
-    const timer = setTimeout(()=>controller.abort(),ms);
-
-    try{
-      return await fetch(url,{
-        ...options,
-        signal:controller.signal
-      });
-    }catch(error){
-      if(error.name === "AbortError"){
-        throw new Error("Waktu koneksi habis.");
-      }
-      throw error;
-    }finally{
-      clearTimeout(timer);
-    }
-  }
 
   try{
-    const user = auth.currentUser;
+    const messageRef = db.ref("chats/"+orderId).push();
 
-    if(!user || user.uid !== currentBuyerUid){
-      throw new Error("Sesi pembeli tidak cocok. Muat ulang website.");
-    }
-
-    const token = await user.getIdToken(true);
-
-    stage = "Menghubungi Worker";
-    status.textContent = stage + "...";
-    status.className = "status";
-
-    const signResponse = await fetchWithTimeout(
-      WORKER_URL + "/sign-upload",
-      {
-        method:"POST",
-        headers:{
-          "Content-Type":"application/json",
-          "Authorization":"Bearer " + token
-        },
-        body:JSON.stringify({orderId:currentOrderId})
-      },
-      25000
-    );
-
-    const signText = await signResponse.text();
-    let signData;
-
-    try{
-      signData = JSON.parse(signText);
-    }catch{
-      throw new Error("Respons Worker tidak valid.");
-    }
-
-    if(!signResponse.ok){
-      throw new Error(signData.error || "Worker gagal.");
-    }
-
-    const cloudName = signData.cloudName || signData.cloud_name || "qmckocst";
-    const apiKey = signData.apiKey || signData.api_key;
-    const timestamp = signData.timestamp;
-    const signature = signData.signature;
-    const folder = signData.folder || "calestian/payment-proofs";
-    const publicId = signData.publicId || signData.public_id;
-
-    if(!apiKey || !timestamp || !signature || !publicId){
-      throw new Error("Data tanda tangan Worker tidak lengkap.");
-    }
-
-    const formData = new FormData();
-    formData.append("file",file);
-    formData.append("api_key",apiKey);
-    formData.append("timestamp",timestamp);
-    formData.append("signature",signature);
-    formData.append("folder",folder);
-    formData.append("public_id",publicId);
-
-    stage = "Mengupload ke Cloudinary";
-    status.textContent = stage + "...";
-
-    const uploadResponse = await fetchWithTimeout(
-      "https://api.cloudinary.com/v1_1/" + cloudName + "/image/upload",
-      {
-        method:"POST",
-        body:formData
-      },
-      60000
-    );
-
-    const uploadText = await uploadResponse.text();
-    let uploadData;
-
-    try{
-      uploadData = JSON.parse(uploadText);
-    }catch{
-      throw new Error("Respons Cloudinary tidak valid.");
-    }
-
-    if(!uploadResponse.ok){
-      throw new Error(uploadData.error?.message || "Cloudinary gagal.");
-    }
-
-    stage = "Menyimpan bukti ke Firebase";
-    status.textContent = stage + "...";
-
-    await db.ref("proofsByOrder/" + currentOrderId).set({
-      buyerUid:currentBuyerUid,
-      secureUrl:uploadData.secure_url,
-      publicId:uploadData.public_id,
+    await messageRef.set({
+      senderUid:user.uid,
+      senderRole:role,
+      text:message,
       createdAt:firebase.database.ServerValue.TIMESTAMP
     });
 
-    status.textContent = "Bukti berhasil diupload. Menunggu pemeriksaan admin.";
+    input.value = "";
+    status.textContent = "Pesan terkirim.";
     status.className = "status green";
 
   }catch(error){
-    console.error("Upload error:",error);
-    status.textContent = "Gagal pada tahap " + stage + ": " + error.message;
+    status.textContent = "Pesan gagal dikirim: "+error.message;
     status.className = "status red";
   }finally{
     button.disabled = false;
-    button.textContent = "UPLOAD BUKTI";
+  }
+}
+
+/* TOMBOL KIRIM CUSTOMER */
+$("sendChatButton").addEventListener("click",()=>{
+  if(!currentOrderId)return;
+
+  sendChatMessage(
+    currentOrderId,
+    "customer",
+    "chatInput",
+    "chatStatus",
+    "sendChatButton"
+  );
+});
+
+$("chatInput").addEventListener("keydown",event=>{
+  if(event.key === "Enter"){
+    event.preventDefault();
+    $("sendChatButton").click();
   }
 });
-</script>
-<script>
+
+/* KEMBALI KE QRIS */
+$("backPaymentButton").addEventListener("click",()=>{
+  stopCustomerChat();
+  $("chatSection").style.display = "none";
+  $("paymentSection").style.display = "block";
+  $("paymentSection").scrollIntoView({behavior:"smooth"});
+});
+
+/* HENTIKAN CHAT ADMIN */
+function stopAdminChat(){
+  if(adminChatListener && selectedAdminChat){
+    db.ref("chats/"+selectedAdminChat)
+      .orderByChild("createdAt")
+      .off("value",adminChatListener);
+  }
+
+  adminChatListener = null;
+  selectedAdminChat = "";
+}
+
+/* BUKA CHAT DARI PANEL ADMIN */
+function openAdminChat(orderId){
+  if(!auth.currentUser || auth.currentUser.uid !== ADMIN_UID){
+    $("adminStatus").textContent = "Akses admin ditolak.";
+    $("adminStatus").className = "status red";
+    return;
+  }
+
+  stopAdminChat();
+  selectedAdminChat = orderId;
+
+  $("adminChats").innerHTML = "";
+
+  const title = document.createElement("div");
+  title.className = "order-id";
+  title.textContent = "Chat pesanan: "+orderId;
+  $("adminChats").appendChild(title);
+
+  const messages = document.createElement("div");
+  messages.className = "chat-box";
+  messages.id = "adminChatMessages";
+  messages.textContent = "Memuat percakapan...";
+  $("adminChats").appendChild(messages);
+
+  const input = document.createElement("input");
+  input.id = "adminChatInput";
+  input.maxLength = 1000;
+  input.placeholder = "Balas pesan customer...";
+  $("adminChats").appendChild(input);
+
+  const send = document.createElement("button");
+  send.id = "adminChatSend";
+  send.textContent = "KIRIM BALASAN";
+  $("adminChats").appendChild(send);
+
+  const status = document.createElement("div");
+  status.id = "adminChatStatus";
+  status.className = "status";
+  $("adminChats").appendChild(status);
+
+  adminChatListener = snapshot=>{
+    renderChatMessages("adminChatMessages",snapshot);
+  };
+
+  db.ref("chats/"+orderId)
+    .orderByChild("createdAt")
+    .on("value",adminChatListener,error=>{
+      $("adminChatStatus").textContent =
+        "Gagal memuat chat: "+error.message;
+      $("adminChatStatus").className = "status red";
+    });
+
+  send.addEventListener("click",()=>{
+    sendChatMessage(
+      orderId,
+      "admin",
+      "adminChatInput",
+      "adminChatStatus",
+      "adminChatSend"
+    );
+  });
+
+  input.addEventListener("keydown",event=>{
+    if(event.key === "Enter"){
+      event.preventDefault();
+      send.click();
+    }
+  });
+}
+      </script>
+      <script>
 /* LOGIN ADMIN */
 $("loginButton").addEventListener("click",async()=>{
   const email = $("adminEmail").value.trim();
@@ -575,7 +749,8 @@ $("loginButton").addEventListener("click",async()=>{
   $("loginStatus").textContent = "Memeriksa akun...";
 
   try{
-    const credential = await auth.signInWithEmailAndPassword(email,password);
+    const credential =
+      await auth.signInWithEmailAndPassword(email,password);
 
     if(credential.user.uid !== ADMIN_UID){
       await auth.signOut();
@@ -587,13 +762,14 @@ $("loginButton").addEventListener("click",async()=>{
     showAdminArea();
 
   }catch(error){
-    $("loginStatus").textContent = "Login gagal: " + error.message;
+    $("loginStatus").textContent = "Login gagal: "+error.message;
     $("loginStatus").className = "status red";
   }finally{
     $("loginButton").disabled = false;
   }
 });
 
+/* TAMPILKAN PANEL ADMIN */
 function showAdminArea(){
   if(auth.currentUser && auth.currentUser.uid === ADMIN_UID){
     $("loginArea").style.display = "none";
@@ -603,9 +779,11 @@ function showAdminArea(){
     $("loginArea").style.display = "block";
     $("adminArea").style.display = "none";
     stopOrdersListener();
+    stopAdminChat();
   }
 }
 
+/* DAFTAR PESANAN */
 function stopOrdersListener(){
   if(ordersListener){
     db.ref("orders").off("value",ordersListener);
@@ -620,7 +798,10 @@ function startOrdersListener(){
     const orders = [];
 
     snapshot.forEach(child=>{
-      orders.push({id:child.key,...child.val()});
+      orders.push({
+        id:child.key,
+        ...child.val()
+      });
     });
 
     orders.sort((a,b)=>
@@ -640,20 +821,21 @@ function startOrdersListener(){
       card.className = "order-card";
 
       const title = document.createElement("b");
-      title.textContent = "Pesanan " + order.id;
+      title.textContent = "Pesanan "+order.id;
       card.appendChild(title);
 
       const info = document.createElement("div");
       info.textContent =
-        "Username: " + (order.username || "-") +
-        " | Display: " + (order.displayName || "-") +
-        " | Robux: " + (order.robux || 0) +
-        " | Total: " + rupiah(order.total);
+        "Username: "+(order.username||"-")+
+        " | Display: "+(order.displayName||"-")+
+        " | Robux: "+(order.robux||0)+
+        " | Total: "+rupiah(order.total);
+
       card.appendChild(info);
 
-      const label = document.createElement("label");
-      label.textContent = "Status pesanan";
-      card.appendChild(label);
+      const statusLabel = document.createElement("label");
+      statusLabel.textContent = "Status pesanan";
+      card.appendChild(statusLabel);
 
       const select = document.createElement("select");
 
@@ -676,6 +858,8 @@ function startOrdersListener(){
         ? order.status
         : "Menunggu pembayaran";
 
+      card.appendChild(select);
+
       const save = document.createElement("button");
       save.textContent = "SIMPAN STATUS";
 
@@ -683,64 +867,36 @@ function startOrdersListener(){
         save.disabled = true;
 
         try{
-          await db.ref("orders/" + order.id + "/status").set(select.value);
+          await db.ref("orders/"+order.id+"/status").set(select.value);
           $("adminStatus").textContent = "Status berhasil diperbarui.";
           $("adminStatus").className = "status green";
         }catch(error){
-          $("adminStatus").textContent = "Gagal: " + error.message;
+          $("adminStatus").textContent = "Gagal: "+error.message;
           $("adminStatus").className = "status red";
         }finally{
           save.disabled = false;
         }
       });
 
-      card.appendChild(select);
       card.appendChild(save);
 
-      const proofArea = document.createElement("div");
-      proofArea.className = "note";
-      proofArea.textContent = "Memeriksa bukti pembayaran...";
-      card.appendChild(proofArea);
+      const chatButton = document.createElement("button");
+      chatButton.className = "secondary";
+      chatButton.textContent = "BUKA LIVE CHAT";
 
-      db.ref("proofsByOrder/" + order.id).once("value")
-      .then(proofSnapshot=>{
-        const proof = proofSnapshot.val();
-        proofArea.textContent = "";
-
-        if(proof && proof.secureUrl &&
-           proof.secureUrl.startsWith("https://res.cloudinary.com/")){
-
-          const proofTitle = document.createElement("div");
-          proofTitle.textContent = "Bukti pembayaran:";
-          proofArea.appendChild(proofTitle);
-
-          const image = document.createElement("img");
-          image.src = proof.secureUrl;
-          image.alt = "Bukti pembayaran";
-          proofArea.appendChild(image);
-
-          const link = document.createElement("a");
-          link.href = proof.secureUrl;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.textContent = "Buka gambar bukti";
-          link.style.color = "#ff5555";
-          proofArea.appendChild(link);
-
-        }else{
-          proofArea.textContent = "Belum ada bukti pembayaran.";
-        }
-      })
-      .catch(error=>{
-        proofArea.textContent = "Bukti gagal dimuat: " + error.message;
+      chatButton.addEventListener("click",()=>{
+        openAdminChat(order.id);
+        $("adminChats").scrollIntoView({behavior:"smooth"});
       });
 
+      card.appendChild(chatButton);
       $("adminOrders").appendChild(card);
     });
   };
 
   db.ref("orders").on("value",ordersListener,error=>{
-    $("adminOrders").textContent = "Gagal memuat pesanan: " + error.message;
+    $("adminOrders").textContent =
+      "Gagal memuat pesanan: "+error.message;
   });
 }
 
@@ -748,7 +904,7 @@ function startOrdersListener(){
 $("saveRate").addEventListener("click",async()=>{
   const newRate = Number($("newRate").value);
 
-  if(!Number.isFinite(newRate) || newRate < 1){
+  if(!Number.isFinite(newRate)||newRate<1){
     $("adminStatus").textContent = "Masukkan rate yang benar.";
     $("adminStatus").className = "status red";
     return;
@@ -759,11 +915,10 @@ $("saveRate").addEventListener("click",async()=>{
   try{
     await db.ref("rate").set(newRate);
     $("adminStatus").textContent =
-      "Rate berhasil diubah menjadi R" + newRate;
+      "Rate berhasil diubah menjadi R"+newRate;
     $("adminStatus").className = "status green";
-
   }catch(error){
-    $("adminStatus").textContent = "Gagal mengubah rate: " + error.message;
+    $("adminStatus").textContent = "Gagal: "+error.message;
     $("adminStatus").className = "status red";
   }finally{
     $("saveRate").disabled = false;
@@ -773,14 +928,21 @@ $("saveRate").addEventListener("click",async()=>{
 /* LOGOUT ADMIN */
 $("logoutButton").addEventListener("click",async()=>{
   stopOrdersListener();
-  await auth.signOut();
+  stopAdminChat();
 
-  $("adminArea").style.display = "none";
-  $("loginArea").style.display = "block";
-  $("loginStatus").textContent = "Kamu sudah logout.";
-  $("loginStatus").className = "status green";
+  try{
+    await auth.signOut();
+    $("adminArea").style.display = "none";
+    $("loginArea").style.display = "block";
+    $("loginStatus").textContent = "Kamu sudah logout.";
+    $("loginStatus").className = "status green";
+  }catch(error){
+    $("adminStatus").textContent = "Logout gagal: "+error.message;
+    $("adminStatus").className = "status red";
+  }
 });
 
+/* CEK STATUS LOGIN */
 auth.onAuthStateChanged(user=>{
   if(user && user.uid === ADMIN_UID){
     showAdminArea();
@@ -788,6 +950,7 @@ auth.onAuthStateChanged(user=>{
     $("loginArea").style.display = "block";
     $("adminArea").style.display = "none";
     stopOrdersListener();
+    stopAdminChat();
   }
 });
 
